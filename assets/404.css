@@ -37,3 +37,6 @@ footer {
 footer p {
   margin: 0;
 }
+footer a {
+  font-weight: 400;
+}

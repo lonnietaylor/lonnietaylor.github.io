@@ -155,7 +155,77 @@ footer {
       192px auto;
   }
 }
+/* The land acknowledgement page: the same notice on a plain, solid wall */
+.wall.plain {
+  padding-bottom: clamp(2.5rem, 7vw, 5rem);
+  background: #0d0e17 url(/art/bricks.png) center top / calc(var(--brick, 288) * 1px);
+}
+.notice ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.notice ul li::marker {
+  color: var(--rust);
+}
+.notice ul li + li {
+  margin-top: 0.7rem;
+}
+/* Long words break instead of running off the side when text is enlarged */
+.lead h1,
+.notice {
+  overflow-wrap: anywhere;
+}
+.ask {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+/* Bar charts. The width is worked out from the longest bar in each chart, and every number is written beside its bar */
+.notice .bars {
+  margin-top: 0.7rem;
+  padding: 0;
+  list-style: none;
+  line-height: 1.3;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.2rem;
+  padding-right: min(5.5rem, 45%); /* room for the longest number */
+}
+.track > :last-child {
+  flex: none;
+  width: 0;
+  white-space: nowrap;
+}
+.bar {
+  flex: none;
+  width: var(--v);
+  height: 1.1rem;
+  background: #77634a;
+}
+.mine {
+  font-weight: 700;
+}
+.mine .bar {
+  background:
+    linear-gradient(var(--rust) 0 0) left / var(--sure) 100% no-repeat,
+    repeating-linear-gradient(135deg, var(--rust) 0 3px, #dbb79a 3px 6px);
+}
+.notice .key {
+  margin-top: 1.5rem;
+}
+@media (max-width: 48rem) {
+  .wall.plain {
+    --brick: 192;
+  }
+}
 @media print {
+  .bar {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
   .wall {
     background: none;
   }
