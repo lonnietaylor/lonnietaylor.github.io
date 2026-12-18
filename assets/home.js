@@ -80,7 +80,11 @@ if ('IntersectionObserver' in window) {
     }
     waiting.forEach((drawing) => {
       const box = drawing.getBoundingClientRect();
-      if (box.bottom <= 0) return;
+      if (box.bottom <= 0) {
+        // Jumping ahead from the menu skips the doors, so the ones behind you count as open and the room is lit
+        if (drawing.matches('.gate, .hall')) play(drawing);
+        return;
+      }
       const shown = Math.min(box.bottom, innerHeight) - Math.max(box.top, 0);
       const ready =
         drawing === map

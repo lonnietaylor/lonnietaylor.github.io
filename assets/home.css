@@ -285,11 +285,6 @@ h3 {
   --night: 0.94;
   transition: --night 2s linear 0.1s;
 }
-/* and the rooms brighten with it */
-.dungeon:has(.gate.found) .room {
-  --room: #25221b;
-  transition: --room 2s linear 0.1s;
-}
 .menu summary {
   background: #070a13;
 } /* so no star shows inside the button */
@@ -398,18 +393,23 @@ h3 {
     loop 0.6s steps(4) 2.1s 3;
 }
 
-/* The color of the rooms. It warms up as the gate opens */
+/* The color of the rooms. Each one is dark until its own door opens */
 @property --room {
   syntax: "<color>";
   inherits: false;
-  initial-value: #151714;
+  initial-value: #2b271e;
 }
 .room {
   padding: clamp(1.75rem, 4vw, 3rem) clamp(0.8rem, 5vw, 4rem) clamp(2rem, 5vw, 3.5rem);
   border: calc(var(--b) * 8px) solid #404559;
   border-image: url(/art/frame.png) 8 / calc(var(--b) * 8px) round;
-  --room: var(--page);
+  --room: #2b271e;
   background: var(--room) padding-box;
+  transition: --room 2s linear 0.3s;
+}
+.js .gate:not(.found) + .room,
+.js .hall:not(.found) + .room {
+  --room: #0a0b09;
 }
 .room .art {
   margin-bottom: 1.25rem;
