@@ -66,6 +66,8 @@ export const play = async () => {
     matchMedia('(prefers-reduced-motion: reduce)').matches ||
     document.documentElement.classList.contains('paused');
 
+  const noFog = matchMedia('(prefers-contrast: more)').matches; // for people who ask their device for more contrast
+
   const dialog = document.createElement('dialog');
   dialog.className = 'maze';
   dialog.setAttribute('aria-labelledby', 'maze-title');
@@ -140,7 +142,7 @@ export const play = async () => {
       opened: false,
       hero: { ...start, fromX: start.x, fromY: start.y, moved: -1000, facing: 'up' },
       mouse: null,
-      seen: open.map((row) => row.map(() => false)),
+      seen: open.map((row) => row.map(() => noFog)),
     };
 
     // Plants, puddles and creatures go on open tiles, away from the hero and the chest
@@ -188,13 +190,17 @@ export const play = async () => {
           return;
         }
         ink.drawImage(art.bricks, left % 96, top % 96, TILE, TILE, left, top, TILE, TILE);
-        // Light along the top edge, shadow along the bottom
-        if (maze.open[y - 1]?.[x]) {
-          ink.fillStyle = '#58607a';
-          ink.fillRect(left, top, TILE, 1);
-        }
+        // Lighter stone than the rest of the website, so the path stands out from the walls
+        ink.globalCompositeOperation = 'color-dodge';
+        ink.fillStyle = '#8c8c8c';
+        ink.fillRect(left, top, TILE, TILE);
+        ink.globalCompositeOperation = 'source-over';
+        // A pale edge wherever a wall meets the path
+        ink.fillStyle = '#a9b1cb';
+        if (maze.open[y - 1]?.[x]) ink.fillRect(left, top, TILE, 1);
+        if (maze.open[y][x - 1]) ink.fillRect(left, top, 1, TILE);
+        if (maze.open[y][x + 1]) ink.fillRect(left + TILE - 1, top, 1, TILE);
         if (maze.open[y + 1]?.[x]) {
-          ink.fillStyle = '#0b0c10';
           ink.fillRect(left, top + TILE - 1, TILE, 1);
           if (Math.random() < 0.18)
             ink.drawImage(
@@ -231,9 +237,9 @@ export const play = async () => {
   // Remembers the tiles in the torchlight, and tells screen readers which ways are open
   const look = () => {
     const { hero, seen, open, chest } = maze;
-    for (let y = hero.y - 2; y <= hero.y + 2; y++)
-      for (let x = hero.x - 2; x <= hero.x + 2; x++)
-        if (seen[y]?.[x] === false && Math.hypot(x - hero.x, y - hero.y) < 2.5) seen[y][x] = true;
+    for (let y = hero.y - 3; y <= hero.y + 3; y++)
+      for (let x = hero.x - 3; x <= hero.x + 3; x++)
+        if (seen[y]?.[x] === false && Math.hypot(x - hero.x, y - hero.y) < 3.5) seen[y][x] = true;
     const ways = Object.keys(DIRECTIONS).filter(
       (way) => open[hero.y + DIRECTIONS[way][1]][hero.x + DIRECTIONS[way][0]],
     );
@@ -338,9 +344,9 @@ export const play = async () => {
     for (let y = 0, i = 0; y < height; y++) {
       for (let x = 0; x < width; x++, i += 4) {
         const far = Math.hypot(x - heroX - 8, y - heroY - 6) + flicker;
-        let light = seen[Math.floor(y / TILE)][Math.floor(x / TILE)] ? 0.34 : 0;
-        if (far < 26 || (far < 38 && (x + y) % 2)) light = 1;
-        else if (far < 46) light = Math.max(light, 0.6);
+        let light = seen[Math.floor(y / TILE)][Math.floor(x / TILE)] ? 0.7 : 0;
+        if (far < 34 || (far < 46 && (x + y) % 2)) light = 1;
+        else if (far < 56) light = Math.max(light, 0.8);
         const lit = light === 1; // warm, and a little brighter than the stone really is
         data[i] *= light * (lit ? 1.45 : 1);
         data[i + 1] *= light * (lit ? 1.25 : 1);

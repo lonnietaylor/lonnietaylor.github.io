@@ -154,3 +154,15 @@ button:focus-visible {
 footer p {
   text-wrap: balance;
 }
+
+/* High-contrast mode removes background colours, so charts keep their bars and buttons get an outline */
+@media (forced-colors: active) {
+  .bar {
+    forced-color-adjust: none;
+    background: CanvasText !important;
+  }
+  .ask,
+  button {
+    border: 2px solid;
+  }
+}
