@@ -1039,6 +1039,10 @@ h3 {
   gap: clamp(1.75rem, 5vw, 4rem);
   margin-top: 1.75rem;
 }
+/* A project that has only been announced. Take "coming" off once it has a chart beside it */
+.project.coming {
+  display: block;
+}
 .project h3 + p {
   margin-top: 0.8rem;
 }
