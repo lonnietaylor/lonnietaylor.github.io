@@ -66,6 +66,14 @@ h3 {
 .prompt {
   white-space: nowrap;
 }
+/* home.js sets --away from 0 to 1 as each line scrolls off */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html:not(.paused) :is(.intro h1, #typed) {
+    transform: scale(calc(1 - var(--away, 0) * 0.45));
+    transform-origin: 0 100%;
+    opacity: calc(1 - var(--away, 0));
+  }
+}
 .cursor {
   display: inline-block;
   width: 0.46em;

@@ -51,6 +51,23 @@ if (!stillDevice) {
 if (stillDevice) period.classList.add('shown');
 line.classList.add('ready');
 
+/* ---------- Opening lines ---------- */
+// The headline and the line under it shrink away near the top of the screen, which leaves the job line in focus.
+// They come back on the way up. Each one waits until all of it is in the top half, so there's time to read it
+if (!stillDevice) {
+  const lines = document.querySelectorAll('.intro h1, #typed');
+  const shrink = () =>
+    lines.forEach((item) => {
+      const bottom = item.getBoundingClientRect().bottom;
+      const from = Math.min(innerHeight * 0.5, bottom + scrollY); // always full size at the top of the page
+      const to = Math.min(innerHeight * 0.16, from * 0.6);
+      item.style.setProperty('--away', Math.max(0, Math.min(1, (from - bottom) / (from - to))).toFixed(3));
+    });
+  addEventListener('scroll', shrink, { passive: true });
+  addEventListener('resize', shrink);
+  shrink();
+}
+
 /* ---------- Drawings ---------- */
 // Plays each drawing, and the footsteps between rooms, as you reach them
 if ('IntersectionObserver' in window) {
