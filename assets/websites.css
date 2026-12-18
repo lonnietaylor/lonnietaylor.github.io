@@ -179,42 +179,31 @@ footer {
   max-width: 100%;
   box-sizing: border-box;
 }
-/* Bar charts. The width is worked out from the longest bar in each chart, and every number is written beside its bar */
-.notice .bars {
-  margin-top: 0.7rem;
-  padding: 0;
-  list-style: none;
-  line-height: 1.3;
-  font-variant-numeric: lining-nums tabular-nums;
+/* Screenshots of the Excel workbook. Each one links to the full-size picture */
+.notice figure {
+  margin: 1.3rem 0 0;
 }
-.track {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 0.2rem;
-  padding-right: min(5.5rem, 45%); /* room for the longest number */
+.notice figure a {
+  display: block;
 }
-.track > :last-child {
-  flex: none;
-  width: 0;
-  white-space: nowrap;
+.notice figure img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.bar {
-  flex: none;
-  width: var(--v);
-  height: 1.1rem;
-  background: #77634a;
+.notice .small a {
+  max-width: 20rem;
 }
-.mine {
-  font-weight: 700;
+.notice figcaption {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  line-height: 1.4;
 }
-.mine .bar {
-  background:
-    linear-gradient(var(--rust) 0 0) left / var(--sure) 100% no-repeat,
-    repeating-linear-gradient(135deg, var(--rust) 0 3px, #dbb79a 3px 6px);
+.notice figure + p {
+  margin-top: 1.3rem;
 }
-.notice .key {
-  margin-top: 1.5rem;
+.notice figure + h3 {
+  margin-top: 2rem;
 }
 @media (max-width: 48rem) {
   .wall.plain {
@@ -222,10 +211,6 @@ footer {
   }
 }
 @media print {
-  .bar {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
-  }
   .wall {
     background: none;
   }

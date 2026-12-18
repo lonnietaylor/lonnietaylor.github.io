@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How much energy did this website take? | Lonnie Taylor</title>
-  <meta name="description" content="A rough estimate of the electricity and water it took to build this website with AI, compared with a home, a shower and a car wash.">
+  <meta name="description" content="My estimate of the electricity and water it took to build this website with AI, compared with building it by hand, a shower and a car wash.">
   <link rel="canonical" href="https://www.lonnietaylor.ca/projects/energy/">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/art/icon.png" type="image/png" sizes="192x192">
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="Lonnie Taylor">
   <meta property="og:locale" content="en_CA">
   <meta property="og:title" content="How much energy did this website take?">
-  <meta property="og:description" content="A rough estimate of the electricity and water it took to build this website with AI, compared with a home, a shower and a car wash.">
+  <meta property="og:description" content="My estimate of the electricity and water it took to build this website with AI, compared with building it by hand, a shower and a car wash.">
   <meta property="og:url" content="https://www.lonnietaylor.ca/projects/energy/">
   <meta property="og:image" content="https://www.lonnietaylor.ca/art/share.png">
   <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Grenze:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/base.css?5">
   <link rel="stylesheet" href="/assets/pages.css?4">
-  <link rel="stylesheet" href="/assets/websites.css?19">
+  <link rel="stylesheet" href="/assets/websites.css?20">
 </head>
 <body data-visited="read-energy">
   <header class="wrap top">
@@ -55,40 +55,53 @@
     <div class="wall plain">
       <div class="notice">
         <section>
-          <h2>The estimate</h2>
+          <h2>What I found</h2>
           <div>
-            <p>AI uses natural resources, and I used it to build this website. This is my rough estimate of what that took. It leaves out training the AI, which uses a lot of energy but is shared by everyone who uses it.</p>
-            <h3 id="power">Electricity, in kilowatt-hours (kWh)</h3>
-            <ul class="bars" aria-labelledby="power">
-              <li class="mine"><span>Building this website, once</span><span class="track"><span class="bar" style="--v:31.4%;--sure:23%"></span><span>15 to 65</span></span></li>
-              <li><span>Building it without AI, 100 hours on a laptop</span><span class="track"><span class="bar" style="--v:2.4%"></span><span>5</span></span></li>
-              <li><span>A typical Alberta home, every day</span><span class="track"><span class="bar" style="--v:9.7%"></span><span>20</span></span></li>
-              <li><span>An average US business, every day</span><span class="track"><span class="bar" style="--v:100.0%"></span><span>207</span></span></li>
-            </ul>
-            <p>Building the website is mostly a one-time cost, while a home or business uses electricity every day. Keeping the website online takes a little more electricity, and so will any changes I make later.</p>
-            <h3 id="water">Water, in litres</h3>
-            <ul class="bars" aria-labelledby="water">
-              <li class="mine"><span>Building this website, once</span><span class="track"><span class="bar" style="--v:72.2%;--sure:23%"></span><span>75 to 325</span></span></li>
-              <li><span>An average shower</span><span class="track"><span class="bar" style="--v:13.3%"></span><span>60</span></span></li>
-              <li><span>One car in an automatic car wash</span><span class="track"><span class="bar" style="--v:25.3%"></span><span>114</span></span></li>
-              <li><span>Power washing a small building, one hour</span><span class="track"><span class="bar" style="--v:100.0%"></span><span>450</span></span></li>
-            </ul>
-            <p class="key">The striped part shows how far off my estimate could be.</p>
+            <p>I built this website with AI in about 20 hours. I'm assuming that used 37 kilowatt-hours (kWh) of electricity and 183 litres of water, roughly six to seven times as much as building it by hand.</p>
+            <figure>
+              <a href="/projects/energy/water.png"><img src="/projects/energy/water.png" alt="Excel bar chart of water used to build lonnietaylor.ca, in litres. Assumed amount with AI 183, low 14, high 350. By hand 27. One shower 60. One car wash 170. Power washing a small building 1,817." width="1256" height="802" loading="lazy"></a>
+              <figcaption>Water: 183 litres with AI, 27 by hand. Select any picture to see it larger.</figcaption>
+            </figure>
+            <figure>
+              <a href="/projects/energy/energy.png"><img src="/projects/energy/energy.png" alt="Excel bar chart of energy used to build lonnietaylor.ca, in kilowatt-hours. Assumed amount with AI 37, low 3, high 71. By hand 6." width="1256" height="802" loading="lazy"></a>
+              <figcaption>Electricity: 37 kWh with AI, 6 by hand.</figcaption>
+            </figure>
+            <p>The stripes are my lowest and highest estimates. Even the highest is about as much water as two car washes. That's still too much.</p>
           </div>
         </section>
         <section>
-          <h2>How I worked it out</h2>
+          <h2>What I learned</h2>
           <div>
-            <p>Admittedly, I used AI to do the research and the math. I chose the comparisons, asked for sources that know the subject, and questioned a first version that looked too low.</p>
-            <p>A climate scientist worked out that the same kind of AI used about 150 watt-hours for each request he made, and it could be less than half that or almost double. I counted one request for each change I published. Going by the US average, every kWh also takes about 5 litres of water, mostly to make the electricity.</p>
-            <p>The 100 hours is my guess at how long this website would have taken me without AI.</p>
-          </div>
-        </section>
-        <section>
-          <h2>What I'll do differently</h2>
-          <div>
-            <p>If you think that's too much energy and water, we agree. I made a lot of changes, often one small thing at a time. So I've set myself a rule for future projects: plan more up front, group my changes and use less.</p>
+            <p>I used too much because I sent the AI too many requests, often for one small thing at a time. They make up about 97% of the electricity in my estimate.</p>
+            <p>Next time, I'll group my work into fewer requests and give the AI clear rules up front. If I send 75% fewer, I'd use about 49 litres of water instead of 183. That's about two and a half water cooler jugs instead of almost ten.</p>
             <p>Respecting the environment is everybody's responsibility, and that includes using AI responsibly. The learning continues.</p>
+          </div>
+        </section>
+        <section>
+          <h2>How I made this</h2>
+          <div>
+            <h3>1. I cleaned the data</h3>
+            <p>I cut my change log down to what I needed: the change number, and its date and time. Leaving out the breaks gave me 19.95 hours of building.</p>
+            <figure class="small">
+              <a href="/projects/energy/change-log.png"><img src="/projects/energy/change-log.png" alt="Excel table with two columns, the change number and its date and time. Changes 5 and 19 are highlighted in green." width="675" height="961" loading="lazy"></a>
+              <figcaption>Part of my change log. Green marks the first change after a break of more than 30 minutes.</figcaption>
+            </figure>
+            <h3>2. I collected the numbers</h3>
+            <p>AI helped with the research. I counted one request for each change I published. Building it by hand is my guess of 120 hours on my laptop. Training the AI isn't included, because everyone who uses it shares that cost.</p>
+            <figure>
+              <a href="/projects/energy/assumptions.png"><img src="/projects/energy/assumptions.png" alt="Excel table of assumptions with their values and units, such as 240 changes published, 20 hours building with AI and 120 hours without it. My own estimates are highlighted in gold." width="902" height="690" loading="lazy"></a>
+              <figcaption>Some of my assumptions. Gold marks my own estimates.</figcaption>
+            </figure>
+            <h3>3. I built the charts</h3>
+            <p>I made them in Excel, then used AI to style them and make later changes.</p>
+            <p>These numbers are from December 2026. Costs, energy use and water use will change, so please consider the date.</p>
+            <p><a class="ask" href="/projects/energy/lonnie-taylor-website-water-energy-2026.xlsx" download>Download the workbook (Excel, 29 KB)</a></p>
+          </div>
+        </section>
+        <section>
+          <h2>What's next</h2>
+          <div>
+            <p>This project is my introduction to working with data in Excel. I'm still working through my courses, and I'm really looking forward to learning Tableau and other visualization software, and working with larger data sets.</p>
           </div>
         </section>
         <section>
@@ -96,13 +109,12 @@
           <div>
             <ul>
               <li><a href="https://www.theclimatebrink.com/p/the-real-energy-use-of-agentic-ai">The real energy use of agentic AI</a>, by climate scientist Zeke Hausfather</li>
-              <li><a href="https://www.technologyreview.com/2025/05/20/1116327/ai-energy-usage-climate-footprint-big-tech/">AI's energy footprint, including training</a>, in MIT Technology Review</li>
-              <li><a href="https://spectrum.ieee.org/ai-water-usage-2673937827">How much water AI uses</a>, in IEEE Spectrum, an engineering magazine</li>
-              <li><a href="https://access.tufts.edu/saveenergy">Laptop electricity use</a>, from Tufts University</li>
-              <li><a href="https://www.ucahelps.alberta.ca/residential/faq/">Average home energy use</a>, from Alberta's Utilities Consumer Advocate</li>
+              <li><a href="https://www.simonpcouch.com/blog/2026-01-20-cc-impact/">My lowest AI estimate</a>, from software developer Simon Couch</li>
+              <li><a href="https://arxiv.org/pdf/2612.11647">Water used at data centres (PDF)</a>, a study of 1,451 US data centres</li>
+              <li><a href="https://www.techtarget.com/it-infrastructure/news/366650693/A-shadow-water-problem-AIs-power-demand-shifts-consumption-upstream">Water used to make electricity</a>, in TechTarget</li>
+              <li><a href="https://www.notebookcheck.net/Acer-Nitro-5-i7-8750H-GTX-1050-Ti-FHD-Laptop-Review.321110.0.html">Laptop electricity use</a>, tested by Notebookcheck</li>
               <li><a href="https://home-water-works.org/indoor-use/showers">Shower water use</a>, from the Alliance for Water Efficiency</li>
-              <li><a href="https://19january2025snapshot.epa.gov/system/files/documents/2023-05/ws-commercial-watersense-at-work_Section_4.8_Wash_Down_Sprayers.pdf">Pressure washer water use (PDF)</a> and <a href="https://www.epa.gov/system/files/documents/2023-11/ws-commercial-bmp-watersenseatwork_section5.4_vehiclewashes.pdf">car wash water use (PDF)</a>, from the US Environmental Protection Agency</li>
-              <li><a href="https://www.eia.gov/electricity/sales_revenue_price/pdf/table_5b.pdf">Average business electricity use (PDF)</a>, from the US Energy Information Administration</li>
+              <li><a href="https://www.epa.gov/system/files/documents/2023-11/ws-commercial-bmp-watersenseatwork_section5.4_vehiclewashes.pdf">Car wash water use (PDF)</a>, from the US Environmental Protection Agency</li>
             </ul>
           </div>
         </section>
