@@ -374,7 +374,7 @@ h3 {
 }
 
 .gate {
-  --art: url(/art/castle-gate.png?3);
+  --art: url(/art/castle-gate.png?4);
   --w: 72;
   --h: 50;
   --rest: 10;
@@ -410,22 +410,22 @@ h3 {
   margin-bottom: 1.25rem;
 }
 .shelf {
-  --art: url(/art/library.png?2);
-  --w: 64;
-  --h: 60;
-  --rest: 8;
+  --art: url(/art/library.png?3);
+  --w: 56;
+  --h: 54;
+  --rest: 6;
   --from: 0;
-  --to: 8;
-  --from2: 9;
-  --to2: 13;
+  --to: 6;
+  --from2: 6;
+  --to2: 12;
 }
 .js .room:not(.found) .shelf {
   background-position-y: 0;
 }
 .js .found .shelf {
   animation:
-    play 1.7s steps(8) 0.3s backwards,
-    loop 1s steps(4) 2s 3;
+    play 1.2s steps(6) 0.3s backwards,
+    loop 1.1s steps(6) 1.5s 3;
 }
 .chest {
   --art: url(/art/chest.png?2);
@@ -473,7 +473,7 @@ h3 {
   }
 }
 .coins {
-  --art: url(/art/coins.png);
+  --art: url(/art/coins.png?2);
   --w: 264;
   --h: 26;
   --rest: 0;
