@@ -374,7 +374,7 @@ h3 {
 }
 
 .gate {
-  --art: url(/art/castle-gate.png?4);
+  --art: url(/art/castle-gate.png?5);
   --w: 72;
   --h: 50;
   --rest: 10;
@@ -473,7 +473,7 @@ h3 {
   }
 }
 .coins {
-  --art: url(/art/coins.png?2);
+  --art: url(/art/coins.png?3);
   --w: 264;
   --h: 26;
   --rest: 0;
@@ -553,7 +553,7 @@ h3 {
 
 /* Hallways: the first door opens, footsteps cross, then the second door opens */
 .hall {
-  --art: url(/art/oak-door.png?3);
+  --art: url(/art/oak-door.png?4);
   --w: 44;
   --h: 48;
   --s: 3;
@@ -580,45 +580,6 @@ h3 {
 }
 .js .hall.found {
   animation: play 2.6s steps(10) 0.1s backwards;
-}
-
-/* A wooden signpost stands on the bricks by the door to the last room. It sits behind everything, so it takes up no space */
-#about {
-  position: relative;
-  isolation: isolate;
-}
-.signpost {
-  position: absolute;
-  z-index: -1;
-  right: clamp(0.25rem, 3vw, 2.5rem);
-  bottom: 0;
-  width: 88px;
-  height: 84px;
-  background: url(/art/signpost.png) 0 0 / 100% 100%;
-  image-rendering: pixelated;
-}
-.signpost span {
-  position: absolute;
-  left: 45px;
-  top: 38px;
-  translate: -50% -50%;
-  rotate: -13deg;
-  color: #1f0f06;
-  font: 700 14px/1 var(--heading);
-  white-space: nowrap;
-}
-@media (max-width: 27rem) {
-  #about .correct {
-    padding-bottom: 2.75rem;
-  }
-} /* room for the signpost on phones */
-@media (max-width: 22.5rem) {
-  #about {
-    padding-bottom: 5.75rem;
-  }
-  #about .correct {
-    padding-bottom: 0;
-  }
 }
 
 /* Things that grow out of the stone, and creatures that climb out, the longer someone stays */
@@ -1463,7 +1424,6 @@ footer {
   .quiz,
   .correct,
   .try-again,
-  .signpost,
   .life,
   .vine,
   .neglect,

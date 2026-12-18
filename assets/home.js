@@ -183,15 +183,13 @@ if (!stillDevice) {
     const choices = seen.length ? seen : open;
     if (!choices.length) return;
 
-    // Picks a spot measured from the middle, clear of the door, the signpost and anything already there
+    // Picks a spot measured from the middle, clear of the door and anything already there
     const { place, type, door, box, items } = choices[Math.floor(Math.random() * choices.length)];
-    const post = type === 'floor' && place.querySelector('.signpost');
     const pool = type === 'floor' && place.querySelector('.drip.long')?.getBoundingClientRect();
     const reach = box.width / 2 - brick * 8;
     const puddle = type === 'above' && place.querySelector('.drip:not(.long)') ? door + brick * 24 : door; // and clear of the water
-    const right = post ? post.getBoundingClientRect().left - 8 - (box.left + box.width / 2) : reach;
     for (let tries = 0; tries < 40; tries++) {
-      const x = -reach + Math.random() * (right - size + reach);
+      const x = -reach + Math.random() * (reach * 2 - size);
       if (x < puddle && x + size > -door) continue;
       const left = box.left + box.width / 2 + x;
       if (pool && left < pool.right + brick * 16 && left + size > pool.left) continue;
