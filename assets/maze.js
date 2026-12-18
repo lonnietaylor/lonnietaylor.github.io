@@ -60,7 +60,7 @@ const measure = (open, start) => {
 
 /* ---------- The game ---------- */
 export const play = async () => {
-  const names = ['bricks', 'hero', 'growth', 'creatures', 'vine', 'puddle', 'mouse'];
+  const names = ['bricks', 'hero', 'growth', 'creatures', 'vine', 'puddle', 'piglet'];
   const art = Object.fromEntries(await Promise.all(names.map(async (name) => [name, await load(name)])));
   const still =
     matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -141,7 +141,7 @@ export const play = async () => {
       chest: furthest,
       opened: false,
       hero: { ...start, fromX: start.x, fromY: start.y, moved: -1000, facing: 'up' },
-      mouse: null,
+      piglet: null,
       seen: open.map((row) => row.map(() => noFog)),
     };
 
@@ -163,7 +163,7 @@ export const play = async () => {
       'creatures',
     ].map((kind) => ({ kind, look: Math.floor(Math.random() * 3), ...take() }));
     const home = take();
-    maze.mouse = { ...home, fromX: home.x, fromY: home.y, moved: 0, left: true };
+    maze.piglet = { ...home, fromX: home.x, fromY: home.y, moved: 0, left: true };
 
     canvas.width = columns * TILE;
     canvas.height = rows * TILE;
@@ -286,18 +286,18 @@ export const play = async () => {
     );
   };
 
-  // The mouse wanders, and only turns back at a dead end
+  // The piglet wanders, and only turns back at a dead end
   const wander = (now) => {
-    const { mouse, open, chest } = maze;
-    if (still || now - mouse.moved < 420) return;
+    const { piglet, open, chest } = maze;
+    if (still || now - piglet.moved < 420) return;
     const ways = Object.values(DIRECTIONS).filter(
       ([dx, dy]) =>
-        open[mouse.y + dy][mouse.x + dx] && !(mouse.x + dx === chest.x && mouse.y + dy === chest.y),
+        open[piglet.y + dy][piglet.x + dx] && !(piglet.x + dx === chest.x && piglet.y + dy === chest.y),
     );
-    const onward = ways.filter(([dx, dy]) => mouse.x + dx !== mouse.fromX || mouse.y + dy !== mouse.fromY);
+    const onward = ways.filter(([dx, dy]) => piglet.x + dx !== piglet.fromX || piglet.y + dy !== piglet.fromY);
     const [dx, dy] = pick(onward.length ? onward : ways);
-    Object.assign(mouse, { fromX: mouse.x, fromY: mouse.y, x: mouse.x + dx, y: mouse.y + dy, moved: now });
-    if (dx) mouse.left = dx < 0;
+    Object.assign(piglet, { fromX: piglet.x, fromY: piglet.y, x: piglet.x + dx, y: piglet.y + dy, moved: now });
+    if (dx) piglet.left = dx < 0;
   };
 
   // Where something is on its way from one tile to the next
@@ -307,7 +307,7 @@ export const play = async () => {
   };
 
   const draw = (now) => {
-    const { hero, mouse, chest, seen, opened } = maze;
+    const { hero, piglet, chest, seen, opened } = maze;
     pen.drawImage(scene, 0, 0);
     pen.drawImage(
       art.hero,
@@ -321,11 +321,12 @@ export const play = async () => {
       TILE,
     );
 
-    const [mouseX, mouseY] = between(mouse, now, 420);
+    const [pigletX, pigletY] = between(piglet, now, 420);
     pen.save();
-    pen.translate(mouseX + 8, mouseY + 3);
-    if (!mouse.left) pen.scale(-1, 1);
-    pen.drawImage(art.mouse, 0, 36, 18, 12, -9, 0, 18, 12);
+    pen.translate(pigletX + 8, pigletY + 3);
+    if (!piglet.left) pen.scale(-1, 1);
+    const trot = still ? 0 : Math.floor(now / 140) % 2; // two frames: legs apart, legs together
+    pen.drawImage(art.piglet, 0, trot * 13, TILE, 13, -8, 0, TILE, 13);
     pen.restore();
 
     const [heroX, heroY] = between(hero, now, 130);
