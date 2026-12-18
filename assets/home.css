@@ -278,12 +278,12 @@ h3 {
 /* As the gate opens, the sky goes black and leaves its fire as the only light */
 .dungeon:has(.gate.found)::before {
   --night: 0.94;
-  transition: --night 2.4s linear 0.4s;
+  transition: --night 2s linear 0.1s;
 }
 /* and the rooms brighten with it */
 .dungeon:has(.gate.found) .room {
   --room: #25221b;
-  transition: --room 2.4s linear 0.4s;
+  transition: --room 2s linear 0.1s;
 }
 .menu summary {
   background: #070a13;
@@ -305,6 +305,18 @@ h3 {
 }
 .intro::after {
   background-image: url(/art/stars-two.png?2);
+}
+/* On phones the words fill the screen, so the stars get a strip of open sky above the castle */
+@media (max-width: 46rem) and (orientation: portrait) {
+  .intro {
+    padding-bottom: 7rem;
+  }
+  .intro::before,
+  .intro::after {
+    -webkit-mask: linear-gradient(to top, #000 6.5rem, transparent 7.5rem);
+    mask: linear-gradient(to top, #000 6.5rem, transparent 7.5rem);
+    background-position: center bottom;
+  }
 }
 /* A slight twinkle, only while the sky is on screen */
 .intro.lit::before {
@@ -377,8 +389,8 @@ h3 {
 }
 .js .gate.found {
   animation:
-    play 2.4s steps(9) 0.4s backwards,
-    loop 0.6s steps(4) 2.8s 3;
+    play 2s steps(9) 0.1s backwards,
+    loop 0.6s steps(4) 2.1s 3;
 }
 
 /* The color of the rooms. It warms up as the gate opens */

@@ -54,7 +54,8 @@ line.classList.add('ready');
 /* ---------- Drawings ---------- */
 // Plays each drawing, and the footsteps between rooms, as you reach them
 if ('IntersectionObserver' in window) {
-  // Each drawing waits until its middle reaches the middle of the screen. The map starts once most of it shows.
+  // Each drawing waits until its middle reaches the middle of the screen. The gate opens sooner, a quarter of the way up,
+  // so the night sky is still on screen as it goes black. The map starts once most of it shows.
   // On a phone held sideways there is little room, so each one starts as soon as most of it is on screen
   const map = document.querySelector('.map');
   const waiting = new Set([
@@ -77,7 +78,7 @@ if ('IntersectionObserver' in window) {
           ? shown >= (short ? 0.45 : 0.7) * Math.min(box.height, innerHeight)
           : short
             ? box.top + box.height * 0.6 <= innerHeight
-            : box.top + box.height / 2 <= innerHeight / 2;
+            : box.top + box.height / 2 <= innerHeight * (drawing.matches('.gate') ? 0.75 : 0.5);
       if (ready) play(drawing);
     });
   };
