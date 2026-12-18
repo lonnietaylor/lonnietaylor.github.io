@@ -611,6 +611,12 @@ footer.wrap {
 .paper .say p {
   margin: 0;
 }
+.paper .say ul {
+  margin: 0.4rem 0 0.8rem;
+}
+.paper .say ul:last-child {
+  margin-bottom: 0;
+}
 .paper .say .who {
   font: 400 1.5rem/1.2 var(--hand);
   color: var(--ember);
