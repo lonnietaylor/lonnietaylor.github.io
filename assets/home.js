@@ -83,6 +83,12 @@ if ('IntersectionObserver' in window) {
     });
   };
   addEventListener('scroll', look, { passive: true });
+  // Doors also open when they're clicked. They open by themselves too, so nobody needs to
+  document.querySelectorAll('.gate, .hall').forEach((door) =>
+    door.addEventListener('click', () => {
+      if (waiting.has(door)) play(door);
+    }),
+  );
   addEventListener('resize', look);
   look();
 

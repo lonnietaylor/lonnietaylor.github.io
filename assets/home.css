@@ -566,6 +566,10 @@ h3 {
 .js .hall:not(.found) {
   background-position-y: 0;
 }
+.js .gate:not(.found),
+.js .hall:not(.found) {
+  cursor: pointer;
+}
 .js .hall.found {
   animation: play 2.6s steps(10) 0.1s backwards;
 }
