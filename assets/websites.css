@@ -119,74 +119,9 @@ main {
   font: 700 3.25rem/1 var(--heading);
   font-variant-numeric: lining-nums;
 }
-/* Five-year costs as a bar chart */
-.chart {
-  margin-top: 2rem;
-  font-variant-numeric: lining-nums tabular-nums;
-  line-height: 1.25;
-}
-.chart figcaption {
-  margin: 0;
-  font: 700 1.625rem/1.15 var(--heading);
-}
-.chart ul {
-  margin-top: 0.8rem;
-  padding: 0;
-  list-style: none;
-}
-.chart li {
-  display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
-  align-items: center;
-  column-gap: 0.8rem;
-  margin-top: 0.7rem;
-}
-.chart .track {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-.chart .bar {
-  flex: none;
-  width: calc(
-    var(--cost) / 1260 * (100% - 5.5rem)
-  ); /* 1260 is the biggest total. The rest is room for the numbers */
-  height: 1.5rem;
-  background: #8c7a58;
-}
-.chart small {
-  display: block;
-  font-size: 1.125rem;
-}
-.chart .me {
-  font-weight: 700;
-}
-.chart .me small {
-  font-weight: 400;
-}
-.chart .me .bar {
-  background: var(--rust);
-}
-/* Phones: names above the bars */
-@media (max-width: 34rem) {
-  .chart li {
-    display: block;
-  }
-  .chart small {
-    display: inline;
-  }
-  .chart .track {
-    margin-top: 0.15rem;
-  }
-}
 .notice p {
   margin-top: 1rem;
   text-wrap: pretty;
-}
-.notice .fine {
-  margin-top: 0.6rem;
-  font-size: 1.125rem;
-  line-height: 1.4;
 }
 .notice h3 + p {
   margin-top: 0.3rem;
@@ -231,9 +166,6 @@ footer {
   }
 }
 @media print {
-  .chart .bar {
-    print-color-adjust: exact;
-  }
   .wall {
     background: none;
   }
