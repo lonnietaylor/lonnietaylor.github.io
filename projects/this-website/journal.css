@@ -133,7 +133,7 @@ footer.wrap {
 }
 .paper .lead .date {
   margin-top: 0.5rem;
-  font-size: 1.7rem;
+  font-size: clamp(1.2rem, 5.2vw, 1.7rem);
   font-weight: 400;
   line-height: 1.2;
   color: var(--ember);
