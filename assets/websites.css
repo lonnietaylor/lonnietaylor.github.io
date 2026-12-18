@@ -179,6 +179,10 @@ footer {
   max-width: 100%;
   box-sizing: border-box;
 }
+.lead .date {
+  margin-top: 0.5rem;
+  color: var(--ember);
+}
 /* Pictures of the Excel workbook, framed like the ones on the other project page */
 .notice figure {
   margin: 1.3rem 0;

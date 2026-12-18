@@ -1028,6 +1028,12 @@ h3 {
   max-width: 38rem;
   margin-top: 0.5rem;
 }
+.done .when {
+  color: var(--ember);
+}
+.done .when + p {
+  margin-top: 0.2rem;
+}
 .project + .done {
   margin-top: clamp(2rem, 5vw, 3rem);
   padding-top: clamp(2rem, 5vw, 3rem);
