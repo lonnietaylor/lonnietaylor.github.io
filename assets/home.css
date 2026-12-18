@@ -672,6 +672,30 @@ h3 {
 .room {
   isolation: isolate;
 }
+/* As each oak door opens, warm light spills into the room below it. It sits behind the words */
+.hall + .room::after {
+  content: "";
+  position: absolute;
+  inset: 0 max(0px, 50% - 30rem);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 6rem 10rem at 50% 0, rgb(255 205 120 / 0.34), transparent),
+    radial-gradient(
+      ellipse 50% 27rem at 50% 0,
+      rgb(240 150 70 / 0.3),
+      rgb(223 140 67 / 0.12) 55%,
+      transparent
+    );
+  transform-origin: top;
+  transition:
+    opacity 2.2s ease-in 0.4s,
+    transform 2.6s ease-out 0.4s;
+}
+.js .hall:not(.found) + .room::after {
+  opacity: 0;
+  transform: scaleY(0.25);
+}
 .room[data-neglect]::before,
 .neglect {
   content: "";
@@ -1011,6 +1035,7 @@ h3 {
   .art,
   .dungeon::before,
   .dungeon .room,
+  .dungeon .room::after,
   .shooting-star,
   .intro::before,
   .intro::after,
@@ -1026,6 +1051,7 @@ h3 {
 .paused :is(.art, .cursor, .marker, .fog *, .drip, .mouse, .life),
 .paused .dungeon::before,
 .paused .dungeon .room,
+.paused .dungeon .room::after,
 .paused .shooting-star,
 .paused .intro::before,
 .paused .intro::after,
@@ -1442,6 +1468,7 @@ footer {
   .vine,
   .neglect,
   .room::before,
+  .room::after,
   .drip {
     display: none !important;
   }
