@@ -144,6 +144,8 @@ export const play = async () => {
       open,
       chest: furthest,
       opened: false,
+      hearts: [],
+      nextHeart: 0,
       hero: { ...start, fromX: start.x, fromY: start.y, moved: -1000, facing: 'up' },
       piglet: null,
       seen: open.map((row) => row.map(() => noFog)),
@@ -354,6 +356,19 @@ export const play = async () => {
     return [Math.round((fromX + (x - fromX) * part) * TILE), Math.round((fromY + (y - fromY) * part) * TILE)];
   };
 
+  const BIG_HEART = [' ## ## ', '#######', '#######', ' ##### ', '  ###  ', '   #   '];
+  const SMALL_HEART = [' # # ', '#####', ' ### ', '  #  '];
+  const heart = (shape, left, top) => {
+    const paint = (dx, dy) =>
+      shape.forEach((line, y) =>
+        [...line].forEach((dot, x) => dot === '#' && pen.fillRect(left + x + dx, top + y + dy, 1, 1)),
+      );
+    pen.fillStyle = '#2a0a14'; // an outline, so they show up against the piglet
+    Object.values(DIRECTIONS).forEach(([dx, dy]) => paint(dx, dy));
+    pen.fillStyle = '#d9304f';
+    paint(0, 0);
+  };
+
   const draw = (now) => {
     const { hero, piglet, chest, seen, opened } = maze;
     // Keep the hero in the middle, but never look past the edge of the maze
@@ -393,16 +408,34 @@ export const play = async () => {
     pen.drawImage(art.hero, (row + walking) * TILE, 0, TILE, TILE, -8, 0, TILE, TILE);
     pen.restore();
 
-    // A heart when the piglet is found
-    if (piglet.found && now - piglet.found < 1600) {
-      pen.fillStyle = '#ff6f8b';
-      [' ## ## ', '#######', '#######', ' ##### ', '  ###  ', '   #   '].forEach((line, y) =>
-        [...line].forEach(
-          (dot, x) => dot === '#' && pen.fillRect(pigletX + 5 + x, pigletY - 6 + y, 1, 1),
-        ),
-      );
+    // A burst of hearts when the piglet is found, then one now and then from either of them.
+    // For anyone who limits animation, it's a single heart that stays still
+    if (still && piglet.found && now - piglet.found < 1600) heart(BIG_HEART, pigletX + 5, pigletY - 6);
+    if (piglet.found && !still) {
+      if (now > maze.nextHeart) {
+        if (maze.nextHeart) maze.hearts.push({ from: pick(['hero', 'piglet']), born: now, drift: 0, rise: 9 });
+        else
+          for (let n = 0; n < 12; n++) {
+            const angle = (((n * 5) % 12) / 11) * Math.PI; // a fan from left to right, in a shuffled order
+            const reach = 20 + Math.random() * 10;
+            maze.hearts.push({
+              from: n % 2 ? 'hero' : 'piglet',
+              born: now + n * 45,
+              drift: -Math.cos(angle) * reach,
+              rise: 5 + Math.sin(angle) * reach,
+            });
+          }
+        maze.nextHeart = now + 2200 + Math.random() * 3800;
+      }
+      maze.hearts = maze.hearts.filter(({ born }) => now - born < 1500);
+      for (const { from, born, drift, rise } of maze.hearts) {
+        const age = (now - born) / 1500;
+        if (age < 0) continue; // still waiting its turn
+        const out = 1 - (1 - age) ** 2; // quick at first, then slowing
+        const [x, y] = from === 'hero' ? [heroX + 5, heroY - 7] : [pigletX + 5, pigletY - 3];
+        heart(SMALL_HEART, x + Math.round(drift * out + Math.sin(age * 7) * 1.5), y - Math.round(rise * out));
+      }
     }
-
     pen.restore();
 
     // Torchlight: bright, then speckled, then dim where you've already been, then black
