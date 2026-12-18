@@ -142,7 +142,7 @@ footer {
   .wall {
     background:
       url(/art/laboratory.png) center bottom / 2580px repeat-x,
-      url(/art/code.png?3) center top / 2592px no-repeat,
+      url(/art/code.png?4) center top / 2592px no-repeat,
       #0d0e17 url(/art/bricks.png) center top / 288px;
   }
 }
