@@ -133,10 +133,6 @@ main {
   background: #6d2317;
   color: #fff6e0;
 }
-footer {
-  padding-block: 1.5rem;
-  color: var(--bone-dim);
-}
 /* With room beside the notice, some bricks have fallen out and this page's own code shows behind the wall */
 @media (min-width: 62rem) {
   .wall {
@@ -159,6 +155,8 @@ footer {
 .wall.plain {
   padding-bottom: clamp(2.5rem, 7vw, 5rem);
   background: #0d0e17 url(/art/bricks.png) center top / calc(var(--brick, 288) * 1px);
+  background-repeat: repeat round; /* ends on a whole row of bricks, so no thin strip shows above the footer */
+  margin-bottom: -2px; /* tucked under the footer, to hide any rounding */
 }
 .notice ul {
   margin: 0;

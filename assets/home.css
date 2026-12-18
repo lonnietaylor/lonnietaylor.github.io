@@ -265,6 +265,10 @@ h3 {
     opacity: 0.12;
   }
 }
+/* A little wall under the last room, before the footer */
+#contact {
+  margin-bottom: 2.5rem;
+}
 /* One wall for the dungeon and the footer, so the rows of brick always line up. The page cuts off the extra */
 .dungeon::after {
   content: "";
@@ -1282,11 +1286,6 @@ button:disabled {
 #form-result {
   margin-top: 0.8rem;
   font-weight: 700;
-}
-footer {
-  padding-block: 3.5rem 2rem;
-  font-size: 1.125rem;
-  color: var(--bone);
 }
 
 @media (max-width: 56rem) {

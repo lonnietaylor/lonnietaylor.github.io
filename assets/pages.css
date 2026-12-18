@@ -96,12 +96,6 @@ figcaption strong {
   display: block;
 }
 
-footer {
-  padding-block: 2rem 2.5rem;
-  border-top: 1px solid var(--edge);
-  font-size: 1.125rem;
-  color: var(--bone-dim);
-}
 @media (max-width: 46rem) {
   .versions {
     grid-template-columns: 1fr;

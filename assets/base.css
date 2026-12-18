@@ -151,8 +151,25 @@ button:focus-visible {
     display: block;
   }
 }
+/* The same footer on every page: plain dark space across the whole screen */
+footer {
+  position: relative;
+  padding-block: 2rem 2.25rem;
+  background: var(--page);
+  box-shadow: 0 0 0 100vmax var(--page);
+  clip-path: inset(0 -100vmax);
+  font-size: 1.125rem;
+  color: #c2baa4;
+}
 footer p {
   text-wrap: balance;
+}
+@media print {
+  footer {
+    background: none;
+    box-shadow: none;
+    color: #333;
+  }
 }
 
 /* High-contrast mode removes background colours, so charts keep their bars and buttons get an outline */

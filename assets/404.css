@@ -1,9 +1,12 @@
 /* The broken-link page */
+html {
+  overflow-x: clip;
+}
 body {
-  display: grid;
-  align-content: center;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
-  padding: 2rem max(1.25rem, (100vw - 66rem) / 2);
+  padding: 2rem max(1.25rem, (100% - 66rem) / 2) 0;
   background: radial-gradient(ellipse 46rem 30rem at 50% 45%, rgb(223 140 67 / 0.11), transparent) no-repeat
     var(--page);
   font-size: 1.4375rem;
@@ -11,6 +14,8 @@ body {
 }
 svg {
   display: block;
+  flex: none;
+  margin-top: auto;
   width: min(100%, 32.5rem);
   height: auto;
   overflow: visible;
@@ -30,9 +35,7 @@ a {
   text-decoration-thickness: auto;
 }
 footer {
-  margin-top: clamp(3rem, 10vh, 6rem);
-  color: var(--bone-dim);
-  font-size: 1.125rem;
+  margin-top: auto;
 }
 footer p {
   margin: 0;

@@ -26,14 +26,15 @@ body::before {
     background-size: auto, 192px;
   }
 }
+.top {
+  color: #e9e0c9;
+}
 .top,
 footer.wrap {
-  color: #e9e0c9;
   --ember: #df8c43;
 }
 footer.wrap {
-  border: 0;
-  color: #c2baa4;
+  margin-top: 2.5rem;
 }
 
 /* Leather cover, stitched around the edge, with the page stack showing at the side and bottom */
