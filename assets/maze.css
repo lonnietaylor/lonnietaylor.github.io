@@ -131,7 +131,7 @@
   min-width: 14rem;
 }
 .maze-chest {
-  --art: url(/art/chest.png?2);
+  --art: url(/art/chest.png?3);
   --w: 64;
   --h: 56;
   --rest: 8;
