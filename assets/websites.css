@@ -179,31 +179,20 @@ footer {
   max-width: 100%;
   box-sizing: border-box;
 }
-/* Screenshots of the Excel workbook. Each one links to the full-size picture */
+/* Pictures of the Excel workbook, framed like the ones on the other project page */
 .notice figure {
-  margin: 1.3rem 0 0;
-}
-.notice figure a {
-  display: block;
+  margin: 1.3rem 0;
 }
 .notice figure img {
-  display: block;
-  width: 100%;
-  height: auto;
+  box-sizing: border-box;
+  border: 6px solid #f3e8cb;
+  box-shadow: 0 2px 6px rgb(46 28 16 / 45%);
 }
-.notice .small a {
+.notice .small img {
   max-width: 20rem;
 }
-.notice figcaption {
-  margin-top: 0.4rem;
-  font-size: 1rem;
-  line-height: 1.4;
-}
-.notice figure + p {
-  margin-top: 1.3rem;
-}
-.notice figure + h3 {
-  margin-top: 2rem;
+.notice ol + p {
+  margin-top: 1.6rem;
 }
 @media (max-width: 48rem) {
   .wall.plain {

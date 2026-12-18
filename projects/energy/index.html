@@ -26,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Grenze:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/base.css?5">
   <link rel="stylesheet" href="/assets/pages.css?4">
-  <link rel="stylesheet" href="/assets/websites.css?20">
+  <link rel="stylesheet" href="/assets/websites.css?21">
 </head>
 <body data-visited="read-energy">
   <header class="wrap top">
@@ -59,11 +59,11 @@
           <div>
             <p>I built this website with AI in about 20 hours. I'm assuming that used 37 kilowatt-hours (kWh) of electricity and 183 litres of water, roughly six to seven times as much as building it by hand.</p>
             <figure>
-              <a href="/projects/energy/water.png"><img src="/projects/energy/water.png" alt="Excel bar chart of water used to build lonnietaylor.ca, in litres. Assumed amount with AI 183, low 14, high 350. By hand 27. One shower 60. One car wash 170. Power washing a small building 1,817." width="1256" height="802" loading="lazy"></a>
-              <figcaption>Water: 183 litres with AI, 27 by hand. Select any picture to see it larger.</figcaption>
+              <picture><source media="(max-width: 48rem)" srcset="/projects/energy/water-phone.png" width="1000" height="1098"><img src="/projects/energy/water.png" alt="Excel bar chart of water used to build lonnietaylor.ca, in litres. Assumed amount with AI 183, low 14, high 350. By hand 27. One shower 60. One car wash 170. Power washing a small building 1,817." width="1400" height="897" loading="lazy"></picture>
+              <figcaption>Water: 183 litres with AI, 27 by hand.</figcaption>
             </figure>
             <figure>
-              <a href="/projects/energy/energy.png"><img src="/projects/energy/energy.png" alt="Excel bar chart of energy used to build lonnietaylor.ca, in kilowatt-hours. Assumed amount with AI 37, low 3, high 71. By hand 6." width="1256" height="802" loading="lazy"></a>
+              <picture><source media="(max-width: 48rem)" srcset="/projects/energy/energy-phone.png" width="1000" height="1098"><img src="/projects/energy/energy.png" alt="Excel bar chart of energy used to build lonnietaylor.ca, in kilowatt-hours. Assumed amount with AI 37, low 3, high 71. By hand 6." width="1400" height="897" loading="lazy"></picture>
               <figcaption>Electricity: 37 kWh with AI, 6 by hand.</figcaption>
             </figure>
             <p>The stripes are my lowest and highest estimates. Even the highest is about as much water as two car washes. That's still too much.</p>
@@ -80,21 +80,29 @@
         <section>
           <h2>How I made this</h2>
           <div>
-            <h3>1. I cleaned the data</h3>
-            <p>I cut my change log down to what I needed: the change number, and its date and time. Leaving out the breaks gave me 19.95 hours of building.</p>
-            <figure class="small">
-              <a href="/projects/energy/change-log.png"><img src="/projects/energy/change-log.png" alt="Excel table with two columns, the change number and its date and time. Changes 5 and 19 are highlighted in green." width="675" height="961" loading="lazy"></a>
-              <figcaption>Part of my change log. Green marks the first change after a break of more than 30 minutes.</figcaption>
-            </figure>
-            <h3>2. I collected the numbers</h3>
-            <p>AI helped with the research, and I checked the sources. Where I could, I used government agencies, researchers and manufacturers instead of blogs and magazines. The main exception is the AI itself. Those estimates come from a climate scientist and a software developer who each worked out their own use.</p>
-            <p>I counted one request for each change I published. Building it by hand is my guess of 120 hours on my laptop. Training the AI isn't included, because everyone who uses it shares that cost.</p>
-            <figure>
-              <a href="/projects/energy/assumptions.png"><img src="/projects/energy/assumptions.png" alt="Excel table of assumptions with their values and units, such as 240 changes published, 20 hours building with AI and 120 hours without it. My own estimates are highlighted in gold." width="902" height="690" loading="lazy"></a>
-              <figcaption>Some of my assumptions. Gold marks my own estimates.</figcaption>
-            </figure>
-            <h3>3. I built the charts</h3>
-            <p>I made them in Excel, then used AI to style them and make later changes.</p>
+            <ol>
+              <li>
+                <h3>I cleaned the data</h3>
+                <p>I cut my change log down to what I needed: the change number, and its date and time. Leaving out the breaks gave me 19.95 hours of building.</p>
+                <figure class="small">
+                  <img src="/projects/energy/change-log.png" alt="Excel table with two columns, the change number and its date and time. Changes 5 and 19 are highlighted in green." width="776" height="1107" loading="lazy">
+                  <figcaption>Part of my change log. Green marks the first change after a break of more than 30 minutes.</figcaption>
+                </figure>
+              </li>
+              <li>
+                <h3>I collected the numbers</h3>
+                <p>AI helped with the research, and I checked the sources. Where I could, I used government agencies, researchers and manufacturers instead of blogs and magazines. The main exception is the AI itself. Those estimates come from a climate scientist and a software developer who each worked out their own use.</p>
+                <p>I counted one request for each change I published. Building it by hand is my guess of 120 hours on my laptop. Training the AI isn't included, because everyone who uses it shares that cost.</p>
+                <figure>
+                  <picture><source media="(max-width: 48rem)" srcset="/projects/energy/assumptions-phone.png" width="900" height="455"><img src="/projects/energy/assumptions.png" alt="Excel table of assumptions with their values and units, such as 240 changes published, 20 hours building with AI and 120 hours without it. My own estimates are highlighted in gold." width="1384" height="1056" loading="lazy"></picture>
+                  <figcaption>Some of my assumptions. Gold marks my own estimates.</figcaption>
+                </figure>
+              </li>
+              <li>
+                <h3>I did the math and built the charts</h3>
+                <p>I wrote the main formulas and built the charts in Excel. It's basic math. Then I used AI to style the charts and add to the workbook.</p>
+              </li>
+            </ol>
             <p>These numbers are from December 2026. Costs, energy use and water use will change, so please consider the date.</p>
             <p><a class="ask" href="/projects/energy/lonnie-taylor-website-water-energy-2026.xlsx" download>Download the workbook (Excel, 29 KB)</a></p>
           </div>
