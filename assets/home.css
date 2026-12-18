@@ -462,7 +462,8 @@ h3 {
 .js .found .wizard {
   animation:
     play 1.7s steps(8) 0.3s backwards,
-    loop 0.9s steps(4) 2s 3;
+    loop 0.9s steps(4) 2s 3,
+    play 1.7s steps(8) 4.7s reverse forwards; /* then he goes back to sleep */
 }
 /* Small phones: smaller drawings, so they stay inside the walls */
 @media (max-width: 24rem) {
