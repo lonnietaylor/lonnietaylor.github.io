@@ -553,7 +553,7 @@ h3 {
 
 /* Hallways: the first door opens, footsteps cross, then the second door opens */
 .hall {
-  --art: url(/art/oak-door.png?4);
+  --art: url(/art/oak-door.png?5);
   --w: 44;
   --h: 48;
   --s: 3;
