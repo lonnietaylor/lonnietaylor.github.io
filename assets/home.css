@@ -276,6 +276,11 @@ h3 {
   }
 }
 /* As the gate opens, the sky goes black and leaves its fire as the only light */
+/* Dusk falls on the way to the gate. home.js sets --dusk from 0 to 1 as it gets closer, then the gate opens and it's night */
+.dungeon::before {
+  --night: calc(var(--dusk, 0) * 0.72);
+  transition: --night 0.3s linear;
+}
 .dungeon:has(.gate.found)::before {
   --night: 0.94;
   transition: --night 2s linear 0.1s;

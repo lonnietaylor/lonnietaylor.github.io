@@ -67,8 +67,17 @@ if ('IntersectionObserver' in window) {
     target.classList.add('found');
     waiting.delete(drawing);
   };
+  const gate = document.querySelector('.gate');
+  const dungeon = document.querySelector('.dungeon');
   const look = () => {
     const short = innerHeight < 500;
+    if (waiting.has(gate)) {
+      // The closer the gate, the darker the sky
+      const box = gate.getBoundingClientRect();
+      const left = short ? box.top + box.height * 0.6 - innerHeight : box.top + box.height / 2 - innerHeight * 0.75;
+      const way = left + scrollY; // how far it is from the top of the page to the spot where the gate opens
+      dungeon.style.setProperty('--dusk', way > 0 ? Math.max(0, Math.min(1, scrollY / way)).toFixed(3) : 0);
+    }
     waiting.forEach((drawing) => {
       const box = drawing.getBoundingClientRect();
       if (box.bottom <= 0) return;
