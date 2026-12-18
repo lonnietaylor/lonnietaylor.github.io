@@ -410,7 +410,7 @@ h3 {
   margin-bottom: 1.25rem;
 }
 .shelf {
-  --art: url(/art/library.png?3);
+  --art: url(/art/library.png?4);
   --w: 56;
   --h: 54;
   --rest: 6;
