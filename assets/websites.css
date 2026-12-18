@@ -1,11 +1,32 @@
-/* The Websites page: a notice on the castle wall */
+/* The Websites page: an introduction, then a wide sheet of parchment on the castle wall */
 body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
-.wall {
+main {
   flex: 1;
+}
+.lead .start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.75rem;
+  margin-top: 1.75rem;
+}
+.ask {
+  display: inline-block;
+  padding: 0.6rem 1.75rem 0.7rem;
+  background: var(--ember);
+  color: var(--page);
+  font: 700 1.375rem/1.25 var(--heading);
+  text-decoration: none;
+}
+.ask:hover {
+  background: #f0a562;
+  color: var(--page);
+}
+.wall {
   padding: clamp(2.5rem, 7vw, 5rem) 1.25rem;
   padding-bottom: 13.5rem; /* leaves the workbench showing under the notice */
   /* One wide picture of an alchemy lab along the bottom, in front of the bricks */
@@ -16,26 +37,91 @@ body {
 }
 .notice {
   position: relative;
-  max-width: 38rem;
+  max-width: 56rem;
   margin-inline: auto;
-  padding: clamp(2.5rem, 7vw, 3.75rem) clamp(1.4rem, 7vw, 3.5rem);
+  padding: clamp(0.5rem, 2vw, 1.25rem) clamp(1.4rem, 6vw, 3.5rem);
   background: url(/art/parchment.svg), var(--parchment);
   color: var(--ink);
   box-shadow:
     inset 0 0 50px rgb(92 56 20 / 0.28),
     0 10px 24px rgb(0 0 0 / 0.55);
 }
-.notice h1 {
-  font: 700 clamp(2.6rem, 9vw, 4rem)/1.03 var(--heading);
+/* Each section has its heading on the left, or on top when there's less room */
+.notice section {
+  padding-block: clamp(2rem, 5vw, 3rem);
+  border-top: 2px solid #a98f5f;
 }
-.notice .price {
-  margin-top: 0.9rem;
-  font: 700 clamp(1.6rem, 5vw, 2.1rem)/1.1 var(--heading);
+.notice section:first-child {
+  border-top: 0;
+}
+@media (min-width: 54rem) {
+  .notice section {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+}
+.notice h2 {
+  font-size: clamp(2rem, 4.5vw, 2.5rem);
+  line-height: 1.05;
   color: var(--rust);
+}
+.notice h3 {
+  margin-top: 1.5rem;
+  font-size: 1.625rem;
+}
+.notice section > div > :first-child,
+.notice ol > li:first-child {
+  margin-top: 0;
+}
+@media (max-width: 53.99rem) {
+  .notice h2 {
+    margin-bottom: 1.1rem;
+  }
+}
+/* Steps, with a big number beside each one */
+.notice ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.notice ol > li {
+  position: relative;
+  margin-top: 1.5rem;
+  padding-left: 3rem;
+  counter-increment: step;
+}
+.notice ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font: 700 2.5rem/0.75 var(--heading);
+  font-variant-numeric: lining-nums;
+  color: var(--rust);
+}
+.notice ol h3 {
+  margin-top: 0;
+}
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 3rem;
+  padding: 0;
+  list-style: none;
+}
+.prices li {
+  margin: 0;
+}
+.prices strong {
+  display: block;
+  font: 700 3.25rem/1 var(--heading);
+  font-variant-numeric: lining-nums;
 }
 /* Five-year costs as a bar chart */
 .chart {
-  margin-top: 1.4rem;
+  margin-top: 2rem;
   font-variant-numeric: lining-nums tabular-nums;
   line-height: 1.25;
 }
@@ -81,9 +167,6 @@ body {
 .chart .me .bar {
   background: var(--rust);
 }
-.fine small {
-  font-size: 1rem;
-}
 /* Phones: names above the bars */
 @media (max-width: 34rem) {
   .chart li {
@@ -97,7 +180,7 @@ body {
   }
 }
 .notice p {
-  margin-top: 1.1rem;
+  margin-top: 1rem;
   text-wrap: pretty;
 }
 .notice .fine {
@@ -105,28 +188,8 @@ body {
   font-size: 1.125rem;
   line-height: 1.4;
 }
-.notice .pitch {
-  font-size: 1.4375rem;
-  line-height: 1.45;
-}
-.notice h2 + p {
-  margin-top: 0.4rem;
-}
-.notice h2 {
-  margin-top: 1.75rem;
-  font: 700 1.625rem/1.15 var(--heading);
-}
-.notice ol,
-.notice > ul {
-  margin-top: 0.5rem;
-  padding-left: 1.25rem;
-}
-.notice li {
-  margin-top: 0.35rem;
-}
-.notice li::marker {
-  color: var(--rust);
-  font-weight: 700;
+.notice h3 + p {
+  margin-top: 0.3rem;
 }
 .notice a:not(.ask) {
   text-decoration-color: var(--rust);
@@ -138,18 +201,8 @@ body {
   outline-color: var(--rust);
 }
 .notice .ask {
-  display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.6rem 1.75rem 0.7rem;
   background: var(--rust);
   color: #fff6e0;
-  font: 700 1.375rem/1.25 var(--heading);
-  text-decoration: none;
-}
-.notice .diy {
-  margin-top: 2rem;
-  padding-top: 1.4rem;
-  border-top: 2px dashed #a98f5f;
 }
 .notice .ask:hover {
   background: #6d2317;
