@@ -155,7 +155,7 @@ footer {
       192px auto;
   }
 }
-/* The land acknowledgement page: the same notice on a plain, solid wall */
+/* The energy project and privacy policy: the same notice on a plain, solid wall */
 .wall.plain {
   padding-bottom: clamp(2.5rem, 7vw, 5rem);
   background: #0d0e17 url(/art/bricks.png) center top / calc(var(--brick, 288) * 1px);
