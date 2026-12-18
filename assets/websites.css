@@ -198,6 +198,12 @@ footer {
 .notice .small img {
   max-width: 20rem;
 }
+/* Phones: pictures in the steps use the full width, so their text stays large */
+@media (max-width: 48rem) {
+  .notice ol figure {
+    margin-left: -3rem;
+  }
+}
 .notice ol + p {
   margin-top: 1.6rem;
 }
