@@ -633,7 +633,8 @@ h3 {
 .room {
   isolation: isolate;
 }
-/* As each oak door opens, warm light spills into the room below it. It sits behind the words */
+/* As the gate and each oak door open, warm light spills into the room below it. It sits behind the words */
+.gate + .room::after,
 .hall + .room::after {
   content: "";
   position: absolute;
@@ -653,6 +654,7 @@ h3 {
     opacity 2.2s ease-in 0.4s,
     transform 2.6s ease-out 0.4s;
 }
+.js .gate:not(.found) + .room::after,
 .js .hall:not(.found) + .room::after {
   opacity: 0;
   transform: scaleY(0.25);
