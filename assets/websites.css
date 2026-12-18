@@ -164,6 +164,9 @@ footer {
   margin: 0;
   padding-left: 1.2rem;
 }
+.notice p + ul {
+  margin-top: 0.7rem;
+}
 .notice ul li::marker {
   color: var(--rust);
 }
