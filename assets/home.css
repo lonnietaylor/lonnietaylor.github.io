@@ -374,7 +374,7 @@ h3 {
 }
 
 .gate {
-  --art: url(/art/castle-gate.png?2);
+  --art: url(/art/castle-gate.png?3);
   --w: 72;
   --h: 50;
   --rest: 10;
@@ -410,40 +410,40 @@ h3 {
   margin-bottom: 1.25rem;
 }
 .shelf {
-  --art: url(/art/library.png);
-  --w: 56;
-  --h: 54;
-  --rest: 5;
+  --art: url(/art/library.png?2);
+  --w: 64;
+  --h: 60;
+  --rest: 8;
   --from: 0;
-  --to: 5;
-  --from2: 5;
-  --to2: 9;
+  --to: 8;
+  --from2: 9;
+  --to2: 13;
 }
 .js .room:not(.found) .shelf {
   background-position-y: 0;
 }
 .js .found .shelf {
   animation:
-    play 1.2s steps(5) 0.3s backwards,
-    loop 1s steps(4) 1.5s 3;
+    play 1.7s steps(8) 0.3s backwards,
+    loop 1s steps(4) 2s 3;
 }
 .chest {
-  --art: url(/art/chest.png);
-  --w: 52;
-  --h: 44;
-  --rest: 7;
+  --art: url(/art/chest.png?2);
+  --w: 64;
+  --h: 56;
+  --rest: 8;
   --from: 0;
-  --to: 5;
-  --from2: 5;
-  --to2: 8;
+  --to: 8;
+  --from2: 9;
+  --to2: 13;
 }
 .js .room:not(.found) .chest {
   background-position-y: 0;
 }
 .js .found .chest {
   animation:
-    play 1s steps(5) 0.3s backwards,
-    loop 0.9s steps(3) 1.3s 3;
+    play 1.3s steps(8) 0.3s backwards,
+    loop 1s steps(4) 1.6s 3;
 }
 /* A hooded mage. His eyes light, a flame rises between his hands, and the moons appear over his head */
 .wizard {
@@ -464,6 +464,14 @@ h3 {
     play 1.7s steps(8) 0.3s backwards,
     loop 0.9s steps(4) 2s 3;
 }
+/* Small phones: smaller drawings, so they stay inside the walls */
+@media (max-width: 24rem) {
+  .shelf,
+  .chest,
+  .wizard {
+    --s: 3;
+  }
+}
 .coins {
   --art: url(/art/coins.png);
   --w: 264;
@@ -482,7 +490,7 @@ h3 {
 
 /* The page you see after sending a letter: it folds, gets a wax seal and grows wings */
 .letter {
-  --art: url(/art/letter.png);
+  --art: url(/art/letter.png?2);
   --w: 72;
   --h: 52;
   --rest: 9;

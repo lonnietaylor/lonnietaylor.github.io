@@ -296,7 +296,7 @@ secret.addEventListener('click', async () => {
     if (!document.querySelector('link[href^="/assets/maze.css"]')) {
       const styles = document.createElement('link');
       styles.rel = 'stylesheet';
-      styles.href = '/assets/maze.css';
+      styles.href = '/assets/maze.css?2';
       const ready = new Promise((resolve, reject) => {
         styles.onload = resolve;
         styles.onerror = reject;
