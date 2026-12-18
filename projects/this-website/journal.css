@@ -470,14 +470,9 @@ footer.wrap {
   display: none;
 }
 @media (min-width: 62rem) {
-  /* The menu sits beside the name, to leave the corner clear */
+  /* Room for the pulleys under the menu */
   .top {
-    justify-content: flex-start;
-    column-gap: 3rem;
     padding-bottom: 2.4rem;
-  }
-  .top nav {
-    margin-left: 0;
   }
   .pulleys {
     --edge: calc(
