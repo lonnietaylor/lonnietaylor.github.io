@@ -445,23 +445,24 @@ h3 {
     play 1s steps(5) 0.3s backwards,
     loop 0.9s steps(3) 1.3s 3;
 }
+/* He wakes, his staff lights up, and the letter floats out of his hand */
 .wizard {
-  --art: url(/art/wizard.png);
-  --w: 56;
+  --art: url(/art/wizard.png?2);
+  --w: 64;
   --h: 56;
-  --rest: 4;
+  --rest: 7;
   --from: 0;
-  --to: 4;
-  --from2: 4;
-  --to2: 8;
+  --to: 7;
+  --from2: 8;
+  --to2: 14;
 }
 .js .room:not(.found) .wizard {
   background-position-y: 0;
 }
 .js .found .wizard {
   animation:
-    play 0.8s steps(4) 0.3s backwards,
-    loop 0.9s steps(4) 1.1s 3;
+    play 1.3s steps(7) 0.2s backwards,
+    loop 1.1s steps(6) 1.5s 3;
 }
 .coins {
   --art: url(/art/coins.png);
