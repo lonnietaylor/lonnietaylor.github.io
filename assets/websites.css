@@ -104,17 +104,7 @@ main {
 .notice ol h3 {
   margin-top: 0;
 }
-.prices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 3rem;
-  padding: 0;
-  list-style: none;
-}
-.prices li {
-  margin: 0;
-}
-.prices strong {
+.price strong {
   display: block;
   font: 700 3.25rem/1 var(--heading);
   font-variant-numeric: lining-nums;
@@ -152,7 +142,7 @@ footer {
   .wall {
     background:
       url(/art/laboratory.png) center bottom / 2580px repeat-x,
-      url(/art/code.png?2) center top / 2592px no-repeat,
+      url(/art/code.png?3) center top / 2592px no-repeat,
       #0d0e17 url(/art/bricks.png) center top / 288px;
   }
 }
