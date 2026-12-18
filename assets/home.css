@@ -447,7 +447,7 @@ h3 {
 }
 /* He wakes, his staff lights up, and the letter floats out of his hand */
 .wizard {
-  --art: url(/art/wizard.png?2);
+  --art: url(/art/wizard.png?3);
   --w: 64;
   --h: 56;
   --rest: 7;
@@ -462,7 +462,40 @@ h3 {
 .js .found .wizard {
   animation:
     play 1.3s steps(7) 0.2s backwards,
-    loop 1.1s steps(6) 1.5s 3;
+    loop 1.1s steps(6) 1.5s;
+}
+/* The letter has flown, so his hand is empty */
+.js .found .wizard.sent {
+  --rest: 14;
+  --from2: 14;
+  --to2: 20;
+  animation: loop 1.1s steps(6) 2;
+}
+/* The letter, riding the breeze up and out of the page. home.js moves it */
+/* Words stay in front of it */
+.intro > div {
+  position: relative;
+  z-index: 2;
+}
+header {
+  position: relative;
+  z-index: 3; /* so the open menu covers the headline */
+}
+.breeze {
+  --art: url(/art/breeze.png);
+  --w: 13;
+  --h: 24;
+  --rest: 0;
+  --from2: 0;
+  --to2: 4;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  margin: 0;
+  pointer-events: none;
+  will-change: transform;
+  animation: loop 0.7s steps(4) infinite;
 }
 .coins {
   --art: url(/art/coins.png);
@@ -1426,6 +1459,7 @@ footer {
   .correct,
   .try-again,
   .signpost,
+  .breeze,
   .life,
   .vine,
   .neglect,
