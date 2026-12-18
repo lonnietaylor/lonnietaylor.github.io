@@ -131,12 +131,16 @@ export const play = async () => {
   const setUp = () => {
     const short = innerHeight < 500;
     const tall = innerHeight > innerWidth;
-    const [columns, rows] = tall ? [11, 15] : short ? [17, 9] : [19, 13];
+    // The maze is bigger than the screen shows. The view follows the hero
+    const [columns, rows] = tall ? [17, 23] : short ? [25, 13] : [27, 19];
+    const [across, down] = tall ? [11, 15] : short ? [17, 9] : [19, 13];
     const { open, start } = digMaze(columns, rows);
     const { steps, furthest } = measure(open, start);
     maze = {
       columns,
       rows,
+      across,
+      down,
       open,
       chest: furthest,
       opened: false,
@@ -151,24 +155,26 @@ export const play = async () => {
       row.forEach((far, x) => far > 2 && !(x === furthest.x && y === furthest.y) && spots.push({ x, y })),
     );
     const take = () => spots.splice(Math.floor(Math.random() * spots.length), 1)[0];
-    maze.things = [
-      'growth',
-      'growth',
-      'growth',
-      'growth',
-      'growth',
-      'puddle',
-      'puddle',
-      'creatures',
-      'creatures',
-    ].map((kind) => ({ kind, look: Math.floor(Math.random() * 3), ...take() }));
-    // The piglet starts a good walk away, so it has to be found
-    const hidden = spots.filter(({ x, y }) => steps[y][x] > 12);
+    const few = ['growth', 'growth', 'growth', 'growth', 'growth', 'puddle', 'puddle', 'creatures', 'creatures'];
+    maze.things = [...few, ...few].map((kind) => ({ kind, look: Math.floor(Math.random() * 3), ...take() }));
+    // The piglet starts a good walk away, just off the way to the chest, so it has to be found but not hunted for
+    const back = ({ x, y }) =>
+      Object.values(DIRECTIONS)
+        .map(([dx, dy]) => ({ x: x + dx, y: y + dy }))
+        .find((next) => open[next.y][next.x] && steps[next.y][next.x] === steps[y][x] - 1);
+    const route = new Set();
+    for (let tile = furthest; tile; tile = back(tile)) route.add(`${tile.x},${tile.y}`);
+    const aside = (spot) => {
+      let count = 0;
+      for (let tile = spot; tile && !route.has(`${tile.x},${tile.y}`); tile = back(tile)) count++;
+      return count;
+    };
+    const hidden = spots.filter((spot) => steps[spot.y][spot.x] > 12 && aside(spot) > 0 && aside(spot) < 5);
     const home = hidden.length ? pick(hidden) : take();
-    maze.piglet = { ...home, fromX: home.x, fromY: home.y, moved: 0, pace: 420, left: true, found: 0 };
+    maze.piglet = { ...home, fromX: home.x, fromY: home.y, moved: 0, pace: 420, left: true, found: 0, shied: 0 };
 
-    canvas.width = columns * TILE;
-    canvas.height = rows * TILE;
+    canvas.width = across * TILE;
+    canvas.height = down * TILE;
     fit();
     drawScene();
     look();
@@ -176,8 +182,8 @@ export const play = async () => {
 
   const drawScene = () => {
     scene = document.createElement('canvas');
-    scene.width = canvas.width;
-    scene.height = canvas.height;
+    scene.width = maze.columns * TILE;
+    scene.height = maze.rows * TILE;
     const ink = scene.getContext('2d');
     ink.fillStyle = '#1b1e1c';
     ink.fillRect(0, 0, scene.width, scene.height);
@@ -300,7 +306,7 @@ export const play = async () => {
     say(`You found the piglet! It follows you now. ${find('.maze-heard').textContent.replace(' You hear a piglet nearby.', '')}`);
   };
 
-  // The piglet is shy. It wanders, and edges away when the hero gets near, but slowly enough to be caught.
+  // The piglet is a little shy. It wanders, and when the hero gets close it might take a step or two back, then waits.
   // Once it's found, it trots along behind
   const wander = (now) => {
     const { piglet, open, chest } = maze;
@@ -317,8 +323,10 @@ export const play = async () => {
       ways = ways.filter((way) => gets(way) < far);
       piglet.pace = far > 2 ? 110 : 150;
     } else if (far < 6) {
-      // Sometimes it stops for a look instead
-      ways = Math.random() < 0.65 ? ways.filter((way) => gets(way) > far) : [];
+      // Mostly it stops for a look
+      const back = far < 4 && piglet.shied < 2 && Math.random() < 0.4;
+      ways = back ? ways.filter((way) => gets(way) > far) : [];
+      if (ways.length) piglet.shied++;
     } else {
       const onward = ways.filter(
         ([dx, dy]) => piglet.x + dx !== piglet.fromX || piglet.y + dy !== piglet.fromY,
@@ -348,6 +356,12 @@ export const play = async () => {
 
   const draw = (now) => {
     const { hero, piglet, chest, seen, opened } = maze;
+    // Keep the hero in the middle, but never look past the edge of the maze
+    const [heroX, heroY] = between(hero, now, 130);
+    const viewX = Math.max(0, Math.min(scene.width - canvas.width, heroX + 8 - canvas.width / 2));
+    const viewY = Math.max(0, Math.min(scene.height - canvas.height, heroY + 8 - canvas.height / 2));
+    pen.save();
+    pen.translate(-viewX, -viewY);
     pen.drawImage(scene, 0, 0);
     pen.drawImage(
       art.hero,
@@ -371,7 +385,6 @@ export const play = async () => {
     pen.drawImage(art.piglet, 0, trot * 13, TILE, 13, -8, 0, TILE, 13);
     pen.restore();
 
-    const [heroX, heroY] = between(hero, now, 130);
     const walking = !still && now - hero.moved < 130 ? 1 : 0;
     const row = { down: 0, up: 2, left: 4, right: 4 }[hero.facing];
     pen.save();
@@ -390,12 +403,16 @@ export const play = async () => {
       );
     }
 
+    pen.restore();
+
     // Torchlight: bright, then speckled, then dim where you've already been, then black
     const flicker = still ? 0 : Math.sin(now / 130) + Math.sin(now / 47) * 0.6;
     const picture = pen.getImageData(0, 0, canvas.width, canvas.height);
     const { data, width, height } = picture;
-    for (let y = 0, i = 0; y < height; y++) {
-      for (let x = 0; x < width; x++, i += 4) {
+    for (let row = 0, i = 0; row < height; row++) {
+      const y = row + viewY;
+      for (let column = 0; column < width; column++, i += 4) {
+        const x = column + viewX;
         const far = Math.hypot(x - heroX - 8, y - heroY - 6) + flicker;
         let light = seen[Math.floor(y / TILE)][Math.floor(x / TILE)] ? 0.7 : 0;
         if (far < 34 || (far < 46 && (x + y) % 2)) light = 1;
