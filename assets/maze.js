@@ -162,8 +162,10 @@ export const play = async () => {
       'creatures',
       'creatures',
     ].map((kind) => ({ kind, look: Math.floor(Math.random() * 3), ...take() }));
-    const home = take();
-    maze.piglet = { ...home, fromX: home.x, fromY: home.y, moved: 0, left: true };
+    // The piglet starts a good walk away, so it has to be found
+    const hidden = spots.filter(({ x, y }) => steps[y][x] > 12);
+    const home = hidden.length ? pick(hidden) : take();
+    maze.piglet = { ...home, fromX: home.x, fromY: home.y, moved: 0, pace: 420, left: true, found: 0 };
 
     canvas.width = columns * TILE;
     canvas.height = rows * TILE;
@@ -249,10 +251,11 @@ export const play = async () => {
       chest.x < hero.x && 'left',
       chest.x > hero.x && 'right',
     ].filter(Boolean);
+    const nearby = !maze.piglet.found && toHero()[maze.piglet.y][maze.piglet.x] < 6;
     say(
       atChest()
         ? 'You reached the chest. Press the space bar to open it.'
-        : `You can go ${ways.join(', ')}. The treasure is ${hint.join(' and ')} from here.`,
+        : `You can go ${ways.join(', ')}. The treasure is ${hint.join(' and ')} from here.${nearby ? ' You hear a piglet nearby.' : ''}`,
     );
     help.textContent = atChest()
       ? 'A chest! Press the space bar to open it.'
@@ -270,6 +273,7 @@ export const play = async () => {
     if (!open[y][x] || (x === chest.x && y === chest.y)) return;
     Object.assign(hero, { fromX: hero.x, fromY: hero.y, x, y, moved: now });
     look();
+    meet(now);
   };
 
   const openChest = () => {
@@ -286,17 +290,53 @@ export const play = async () => {
     );
   };
 
-  // The piglet wanders, and only turns back at a dead end
+  const toHero = () => measure(maze.open, maze.hero).steps; // how many steps every tile is from the hero
+
+  // Catch up with the piglet and it's yours
+  const meet = (now) => {
+    const { piglet } = maze;
+    if (piglet.found || toHero()[piglet.y][piglet.x] > 1) return;
+    piglet.found = now;
+    say(`You found the piglet! It follows you now. ${find('.maze-heard').textContent.replace(' You hear a piglet nearby.', '')}`);
+  };
+
+  // The piglet is shy. It wanders, and edges away when the hero gets near, but slowly enough to be caught.
+  // Once it's found, it trots along behind
   const wander = (now) => {
     const { piglet, open, chest } = maze;
-    if (still || now - piglet.moved < 420) return;
-    const ways = Object.values(DIRECTIONS).filter(
+    if (now - piglet.moved < piglet.pace || (still && !piglet.found)) return;
+    const steps = toHero();
+    const far = steps[piglet.y][piglet.x];
+    let ways = Object.values(DIRECTIONS).filter(
       ([dx, dy]) =>
         open[piglet.y + dy][piglet.x + dx] && !(piglet.x + dx === chest.x && piglet.y + dy === chest.y),
     );
-    const onward = ways.filter(([dx, dy]) => piglet.x + dx !== piglet.fromX || piglet.y + dy !== piglet.fromY);
-    const [dx, dy] = pick(onward.length ? onward : ways);
-    Object.assign(piglet, { fromX: piglet.x, fromY: piglet.y, x: piglet.x + dx, y: piglet.y + dy, moved: now });
+    const gets = ([dx, dy]) => steps[piglet.y + dy][piglet.x + dx];
+    if (piglet.found) {
+      if (far < 2) return;
+      ways = ways.filter((way) => gets(way) < far);
+      piglet.pace = far > 2 ? 110 : 150;
+    } else if (far < 6) {
+      // Sometimes it stops for a look instead
+      ways = Math.random() < 0.65 ? ways.filter((way) => gets(way) > far) : [];
+    } else {
+      const onward = ways.filter(
+        ([dx, dy]) => piglet.x + dx !== piglet.fromX || piglet.y + dy !== piglet.fromY,
+      );
+      if (onward.length) ways = onward;
+    }
+    if (!ways.length) {
+      Object.assign(piglet, { fromX: piglet.x, fromY: piglet.y, moved: now });
+      return;
+    }
+    const [dx, dy] = pick(ways);
+    Object.assign(piglet, {
+      fromX: piglet.x,
+      fromY: piglet.y,
+      x: piglet.x + dx,
+      y: piglet.y + dy,
+      moved: now,
+    });
     if (dx) piglet.left = dx < 0;
   };
 
@@ -321,11 +361,13 @@ export const play = async () => {
       TILE,
     );
 
-    const [pigletX, pigletY] = between(piglet, now, 420);
+    const [pigletX, pigletY] = between(piglet, now, piglet.pace);
     pen.save();
     pen.translate(pigletX + 8, pigletY + 3);
     if (!piglet.left) pen.scale(-1, 1);
-    const trot = still ? 0 : Math.floor(now / 140) % 2; // two frames: legs apart, legs together
+    const trotting =
+      !still && now - piglet.moved < piglet.pace && (piglet.x !== piglet.fromX || piglet.y !== piglet.fromY);
+    const trot = trotting ? Math.floor(now / 90) % 2 : 0; // two frames: legs apart, legs together
     pen.drawImage(art.piglet, 0, trot * 13, TILE, 13, -8, 0, TILE, 13);
     pen.restore();
 
@@ -337,6 +379,16 @@ export const play = async () => {
     if (hero.facing === 'left') pen.scale(-1, 1);
     pen.drawImage(art.hero, (row + walking) * TILE, 0, TILE, TILE, -8, 0, TILE, TILE);
     pen.restore();
+
+    // A heart when the piglet is found
+    if (piglet.found && now - piglet.found < 1600) {
+      pen.fillStyle = '#ff6f8b';
+      [' ## ## ', '#######', '#######', ' ##### ', '  ###  ', '   #   '].forEach((line, y) =>
+        [...line].forEach(
+          (dot, x) => dot === '#' && pen.fillRect(pigletX + 5 + x, pigletY - 6 + y, 1, 1),
+        ),
+      );
+    }
 
     // Torchlight: bright, then speckled, then dim where you've already been, then black
     const flicker = still ? 0 : Math.sin(now / 130) + Math.sin(now / 47) * 0.6;
@@ -360,6 +412,7 @@ export const play = async () => {
   const tick = (now) => {
     if (held) step(held, now);
     wander(now);
+    meet(now);
     draw(now);
     frame = requestAnimationFrame(tick);
   };

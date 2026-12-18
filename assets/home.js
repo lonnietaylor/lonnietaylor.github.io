@@ -298,7 +298,7 @@ secret.addEventListener('click', async () => {
       document.head.append(styles);
       await ready;
     }
-    const { play } = await import('/assets/maze.js?3');
+    const { play } = await import('/assets/maze.js?4');
     await play();
   } catch {
     // It didn't load, so the chest is just a chest
