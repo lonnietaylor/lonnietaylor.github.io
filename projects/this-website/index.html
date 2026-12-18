@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Directed Claude AI to Build a Website | Lonnie Taylor</title>
+  <meta name="description" content="How I designed this website by directing Claude: what I asked for, what I turned down, and how I made sure it works for everyone.">
+  <link rel="canonical" href="https://www.lonnietaylor.ca/projects/this-website/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/art/icon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/art/touch-icon.png">
+  <!-- What shows when someone shares a link to this page -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lonnie Taylor">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="How I directed AI to build this website">
+  <meta property="og:description" content="How I designed this website by directing Claude: what I asked for, what I turned down, and how I made sure it works for everyone.">
+  <meta property="og:url" content="https://www.lonnietaylor.ca/projects/this-website/">
+  <meta property="og:image" content="https://www.lonnietaylor.ca/art/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A lit castle gate beside the words: I spent 20 years making store decisions. Now I work with data.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Tells search engines who and what this page is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How I directed AI to build this website",
+    "description": "How I designed this website by directing Claude: what I asked for, what I turned down, and how I made sure it works for everyone.",
+    "url": "https://www.lonnietaylor.ca/projects/this-website/",
+    "image": "https://www.lonnietaylor.ca/art/share.png",
+    "datePublished": "2026-12-17",
+    "inLanguage": "en-CA",
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.lonnietaylor.ca/#lonnie",
+      "name": "Lonnie Taylor",
+      "url": "https://www.lonnietaylor.ca/",
+      "sameAs": [
+        "https://www.linkedin.com/in/lonnietaylor/"
+      ]
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Covered+By+Your+Grace&family=Rock+Salt&family=Grenze:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/base.css?3">
+  <link rel="stylesheet" href="/assets/pages.css?4">
+  <link rel="stylesheet" href="/projects/this-website/journal.css?16">
+</head>
+<body data-visited="read-website">
+  <header class="wrap top">
+    <a class="name" href="/">Lonnie Taylor</a>
+    <nav aria-label="Main">
+      <a href="/#contact">Contact</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul>
+          <li class="on-phones"><a href="/#contact">Contact</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#library">Library</a></li>
+          <li><a href="/#about">About me</a></li>
+          <li><a href="/websites/">Websites</a></li>
+          <li><a href="https://www.linkedin.com/in/lonnietaylor/">LinkedIn</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+  <!-- Lowers the contents note on wide screens -->
+  <div class="pulleys" aria-hidden="true"><span></span><span></span></div>
+  <main class="cover"><div class="paper">
+    <div class="lead">
+      <p class="back"><a href="/#projects">Back to projects</a></p>
+      <h1>How I directed AI to build this website</h1>
+      <p class="date"><time datetime="2026-12-17">December 17, 2026</time></p>
+      <p class="shortcut"><a href="/projects/this-website/setup/"><strong>Skip to the steps</strong> How to set up Claude with GitHub</a></p>
+      <p>Things have come a long way since I built my first website on GeoCities in 1995. This time, Claude wrote the code and made the pixel art. Deciding what to ask for, what to keep and what to turn down was my job.</p>
+    </div>
+    <span id="contents"></span>
+    <nav class="toc" aria-labelledby="toc-title">
+      <p id="toc-title">On this page</p>
+      <ul>
+        <li><a href="#design">I turned down more than I kept</a></li>
+        <li><a href="#checks">I asked what would break</a></li>
+        <li><a href="#data">Data needs the same judgment</a></li>
+        <li><a href="#changes">Website changelog</a></li>
+      </ul>
+    </nav>
+    <section id="design">
+      <p class="rule" aria-hidden="true"></p>
+      <h2 class="door">I turned down more than I kept</h2>
+      <p>I love old-school dungeon crawlers, so I wanted the landing page to feel like one. It took several tries. Select a picture for a closer look.</p>
+      <div class="versions">
+        <figure class="out"><h3>Where it started</h3><a href="/projects/this-website/images/02-yellow.webp"><img loading="lazy" src="/projects/this-website/images/02-yellow.webp" alt="White page with a bright yellow panel reading 59 percent" width="1120" height="700"></a><figcaption>Clear, but the yellow made me think of a discount store.</figcaption></figure>
+        <figure class="out"><h3>A new idea</h3><a href="/projects/this-website/images/06-map.webp"><img loading="lazy" src="/projects/this-website/images/06-map.webp" alt="Dark blue page with a hand-drawn map on graph paper" width="1120" height="700"></a><figcaption>Dark mode, and my career drawn as a dungeon map.</figcaption></figure>
+        <figure class="out"><h3>Too far</h3><a href="/projects/this-website/images/no-dungeon.webp"><img loading="lazy" src="/projects/this-website/images/no-dungeon.webp" alt="Illustrated stone castle gate with torches and a cloaked figure" width="1120" height="700"></a><figcaption>Too heavy and too cartoony.</figcaption></figure>
+        <figure class="out"><h3>A lighter touch</h3><a href="/projects/this-website/images/07-now.webp"><img loading="lazy" src="/projects/this-website/images/07-now.webp" alt="Dark page with a parchment map and a small line drawing of a gate" width="1120" height="700"></a><figcaption>Simple line drawings, with text that stays easy to read.</figcaption></figure>
+        <figure class="out"><h3>All-out pixel art</h3><a href="/projects/this-website/images/09-pixel-art.webp"><img loading="lazy" src="/projects/this-website/images/09-pixel-art.webp" alt="Detailed pixel art castle at night above a forge with a blacksmith" width="1120" height="700"></a><figcaption>I asked for the full treatment. I liked the brickwork, but the rest was too much.</figcaption></figure>
+        <figure class="kept"><h3>What I kept</h3><a href="/projects/this-website/images/10-dungeon.webp"><img loading="lazy" src="/projects/this-website/images/10-dungeon.webp" alt="Dark page with a parchment map above a pixel art brick wall and castle gate" width="1120" height="700"></a><figcaption>The original headline and paper map, the brickwork, and half the detail.</figcaption></figure>
+        <figure class="kept"><h3>Light and dark</h3><a href="/projects/this-website/images/11-night-sky.webp"><img loading="lazy" src="/projects/this-website/images/11-night-sky.webp" alt="Castle wall under a black sky, with lit torches beside an open gate, and plants growing on the stone" width="1120" height="700"></a><figcaption>The night sky goes black as the gate opens, so the torches stand out.</figcaption></figure>
+        <figure class="kept"><h3>Small details</h3><a href="/projects/this-website/images/12-small-details.webp"><img loading="lazy" src="/projects/this-website/images/12-small-details.webp" alt="Open oak door above a bookshelf, with vines down the walls, crystals, mushrooms, a puddle and a beetle" width="1120" height="700"></a><figcaption>Stay a while, and see what moves in.</figcaption></figure>
+      </div>
+      <p class="again"><a href="/" id="crawl">Enter the dungeon</a></p>
+    </section>
+    <section id="checks">
+      <p class="rule"><a href="#contents">Back to contents</a></p>
+      <h2 class="trap">I asked what would break</h2>
+      <p>A website can look good and still not work for everyone. So I asked Claude to check it the way my college web design teacher would. It found a menu that ran off small screens, pages that printed badly, and a contact form that didn't fit every phone. Those are fixed, and both pages pass automated accessibility checks.</p>
+      <p>Then I tried it on my own phone and caught what those checks missed. The drawings finished before I'd scrolled to them. The question box got squished. Turning the phone sideways broke the animations.</p>
+      <p>It had to load fast too, even on a weak phone signal. The whole night sky, stars included, is less than 1 KB. The landing page's own files, dungeon and all, add up to about 50 KB. Fonts and the contact form's spam check add some more. <a href="https://almanac.httparchive.org/en/2025/page-weight">A typical home page on a phone</a> is more than 2,000 KB.</p>
+    </section>
+    <section id="data">
+      <p class="rule"><a href="#contents">Back to contents</a></p>
+      <h2 class="lens">Data needs the same judgment</h2>
+      <p>A number can look good and still hide a problem. During a clearance event, sales can look great while the margins are completely shot. You can accept that to clear the stock, or use the clearance to draw people in and have your sales team show them higher-margin products.</p>
+      <p>Twenty years of store reports taught me to ask what a number isn't showing me.</p>
+      <p>This website went through more than 160 changes, and most of them refined something that was already there. I'd try it, see what wasn't working and go again. I enjoy that part, and it's what draws me to data. You ask a question, find an answer, and use it to ask a better question, until you get to the most refined version of the truth.</p>
+      <p>I'm looking for a data analysis or reporting role in Calgary. <a href="/#contact">Get in touch</a>.</p>
+    </section>
+    <section id="changes">
+      <p class="rule"><a href="#contents">Back to contents</a></p>
+      <h2 class="quill">Website changelog</h2>
+      <p>Through all of it, I kept asking one question: who would this not work for?</p>
+      <!-- Changelog for the website, newest date first. One short line each, only what helps people use the site. Leave out edits to this write-up -->
+      <h3><time datetime="2026-12-17">December 17, 2026</time></h3>
+      <ul>
+        <li><strong>Let the rooms you leave behind get dusty.</strong></li>
+        <li><strong>Put a night sky over the castle,</strong> with a few stars. As the gate opens, it goes black and the rooms warm up.</li>
+        <li><strong>Replaced the doors between rooms</strong> with heavy oak ones that swing open onto a torchlit passage.</li>
+        <li><strong>Gave the website its own icon,</strong> and a picture that shows when someone shares a link.</li>
+        <li><strong>Lit the castle gate as it opens.</strong> It starts dark, then the torches catch.</li>
+        <li><strong>Knocked some bricks out</strong> of the wall on the Websites page, so you can see the code behind it.</li>
+        <li><strong>Lowered the contents list on ropes and pulleys</strong> on wide screens. It's still taped on everywhere else.</li>
+        <li><strong>Dimmed the dungeon behind the journal,</strong> like a game that's been paused.</li>
+        <li><strong>Added a page for after you send a question,</strong> where your letter gets sealed and grows wings.</li>
+        <li><strong>Made screenshots open on the same page,</strong> with zoom, so there's no need for the back button.</li>
+        <li><strong>Hid an easter egg</strong> on the landing page. It only loads if you find it.</li>
+        <li><strong>Gave every page the same footer.</strong></li>
+        <li><strong>Made this page load faster on phones.</strong> Screenshots wait until you scroll near them.</li>
+        <li><strong>Added a long drip</strong> in About me, from the ceiling to the floor, and something that comes out to drink from it.</li>
+        <li><strong>Added vines</strong> that creep down the walls if you stay a while.</li>
+        <li><strong>Made the opening line type itself out.</strong> Screen readers still get the whole sentence right away.</li>
+        <li><strong>Hid the map on phones held upright,</strong> so there's less scrolling before the projects.</li>
+        <li><strong>Added an alchemy lab</strong> behind the Websites page.</li>
+        <li><strong>Added a pause button</strong> to the landing page menu. It stops everything that moves.</li>
+        <li><strong>Tidied the menu.</strong> Everything opens from one button now.</li>
+        <li><strong>Moved all the styles and scripts into linked files,</strong> so every page shares the same colours, links and menu.</li>
+        <li><strong>Added a quick quiz</strong> to About me. It works with just a keyboard too.</li>
+        <li><strong>Added a library.</strong> Guides have their own room and a link in the menu.</li>
+        <li><strong>Added discovered labels.</strong> Open a project or guide and it's marked, like a map in a game.</li>
+        <li><strong>Turned this page into a journal,</strong> like one you'd keep in a dungeon crawler.</li>
+        <li><strong>Rebuilt the dungeon in pixel art,</strong> with half the detail of my first try.</li>
+        <li><strong>Fixed sideways phones.</strong> Drawings now play while they're still on screen.</li>
+      </ul>
+      <h3><time datetime="2026-12-16">December 16, 2026</time></h3>
+      <ul>
+        <li><strong>Made the map draw itself</strong> as you arrive.</li>
+        <li><strong>Added a quest marker</strong> to the project I'm still working on.</li>
+        <li><strong>Added doors and footsteps</strong> between the rooms.</li>
+        <li><strong>Timed each drawing</strong> to play when you reach it, not before.</li>
+        <li><strong>Added a contents list</strong> to this page, with a way back to it from every section.</li>
+        <li><strong>Fixed the question box on phones.</strong></li>
+        <li><strong>Described every picture</strong> for people using screen readers.</li>
+        <li><strong>Made the cursor stop blinking</strong> after five seconds, so it doesn't distract from reading.</li>
+        <li><strong>Respected reduced motion.</strong> If your device limits animation, the dungeon stays still.</li>
+        <li><strong>Tested text at twice the size</strong> so nothing gets cut off.</li>
+        <li><strong>Added a page for broken links,</strong> so a wrong turn still leads back to the entrance.</li>
+        <li><strong>Turned the landing page into a dungeon,</strong> with rooms, hallways, a treasure chest and a wizard.</li>
+        <li><strong>Turned my career into a map</strong> on old paper.</li>
+        <li><strong>Switched to dark mode.</strong></li>
+        <li><strong>Put the first version online.</strong></li>
+      </ul>
+      <p class="rule end"><a href="#contents">Back to contents</a></p>
+    </section>
+  </div></main>
+  <footer class="wrap">
+    <p>Lonnie Taylor, Calgary.</p>
+    <p>Designed by me. Built with Claude. Hosted on GitHub.</p>
+  </footer>
+  <script src="/assets/menu.js"></script>
+  <script src="/assets/visited.js"></script>
+  <script src="/assets/gallery.js" type="module"></script>
+</body>
+</html>

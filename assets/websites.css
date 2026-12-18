@@ -1,0 +1,194 @@
+/* The Websites page: a notice on the castle wall */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.wall {
+  flex: 1;
+  padding: clamp(2.5rem, 7vw, 5rem) 1.25rem;
+  padding-bottom: 13.5rem; /* leaves the workbench showing under the notice */
+  /* One wide picture of an alchemy lab along the bottom, in front of the bricks */
+  background:
+    url(/art/laboratory.png) center bottom / 2580px repeat-x,
+    #0d0e17 url(/art/bricks.png) center top / 288px;
+  image-rendering: pixelated;
+}
+.notice {
+  position: relative;
+  max-width: 38rem;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 7vw, 3.75rem) clamp(1.4rem, 7vw, 3.5rem);
+  background: url(/art/parchment.svg), var(--parchment);
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 50px rgb(92 56 20 / 0.28),
+    0 10px 24px rgb(0 0 0 / 0.55);
+}
+.notice h1 {
+  font: 700 clamp(2.6rem, 9vw, 4rem)/1.03 var(--heading);
+}
+.notice .price {
+  margin-top: 0.9rem;
+  font: 700 clamp(1.6rem, 5vw, 2.1rem)/1.1 var(--heading);
+  color: var(--rust);
+}
+/* Five-year costs as a bar chart */
+.chart {
+  margin-top: 1.4rem;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.25;
+}
+.chart figcaption {
+  margin: 0;
+  font: 700 1.625rem/1.15 var(--heading);
+}
+.chart ul {
+  margin-top: 0.8rem;
+  padding: 0;
+  list-style: none;
+}
+.chart li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.8rem;
+  margin-top: 0.7rem;
+}
+.chart .track {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.chart .bar {
+  flex: none;
+  width: calc(
+    var(--cost) / 1260 * (100% - 5.5rem)
+  ); /* 1260 is the biggest total. The rest is room for the numbers */
+  height: 1.5rem;
+  background: #8c7a58;
+}
+.chart small {
+  display: block;
+  font-size: 1.125rem;
+}
+.chart .me {
+  font-weight: 700;
+}
+.chart .me small {
+  font-weight: 400;
+}
+.chart .me .bar {
+  background: var(--rust);
+}
+.fine small {
+  font-size: 1rem;
+}
+/* Phones: names above the bars */
+@media (max-width: 34rem) {
+  .chart li {
+    display: block;
+  }
+  .chart small {
+    display: inline;
+  }
+  .chart .track {
+    margin-top: 0.15rem;
+  }
+}
+.notice p {
+  margin-top: 1.1rem;
+  text-wrap: pretty;
+}
+.notice .fine {
+  margin-top: 0.6rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.notice .pitch {
+  font-size: 1.4375rem;
+  line-height: 1.45;
+}
+.notice h2 + p {
+  margin-top: 0.4rem;
+}
+.notice h2 {
+  margin-top: 1.75rem;
+  font: 700 1.625rem/1.15 var(--heading);
+}
+.notice ol,
+.notice > ul {
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+}
+.notice li {
+  margin-top: 0.35rem;
+}
+.notice li::marker {
+  color: var(--rust);
+  font-weight: 700;
+}
+.notice a:not(.ask) {
+  text-decoration-color: var(--rust);
+}
+.notice a:hover {
+  color: var(--rust);
+}
+.notice a:focus-visible {
+  outline-color: var(--rust);
+}
+.notice .ask {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.75rem 0.7rem;
+  background: var(--rust);
+  color: #fff6e0;
+  font: 700 1.375rem/1.25 var(--heading);
+  text-decoration: none;
+}
+.notice .diy {
+  margin-top: 2rem;
+  padding-top: 1.4rem;
+  border-top: 2px dashed #a98f5f;
+}
+.notice .ask:hover {
+  background: #6d2317;
+  color: #fff6e0;
+}
+footer {
+  padding-block: 1.5rem;
+  color: var(--bone-dim);
+}
+/* With room beside the notice, some bricks have fallen out and this page's own code shows behind the wall */
+@media (min-width: 62rem) {
+  .wall {
+    background:
+      url(/art/laboratory.png) center bottom / 2580px repeat-x,
+      url(/art/code.png?2) center top / 2592px no-repeat,
+      #0d0e17 url(/art/bricks.png) center top / 288px;
+  }
+}
+/* Phones: the same picture, drawn smaller */
+@media (max-width: 48rem) {
+  .wall {
+    padding-bottom: 11rem;
+    background-size:
+      1720px auto,
+      192px auto;
+  }
+}
+@media print {
+  .chart .bar {
+    print-color-adjust: exact;
+  }
+  .wall {
+    background: none;
+  }
+  .notice {
+    box-shadow: none;
+    background: none;
+  }
+  .top nav {
+    display: none;
+  }
+}

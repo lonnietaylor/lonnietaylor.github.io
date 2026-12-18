@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Where the contact form leads. The letter plays by itself, so this page starts with the classes that home.js would add -->
+<html lang="en" class="js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your letter is on its way | Lonnie Taylor</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/art/icon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/art/touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Grenze:wght@400;500;700&family=Grenze+Gotisch:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/base.css?3">
+  <link rel="stylesheet" href="/assets/home.css?23">
+</head>
+<body data-visited="seen-dungeon">
+  <header class="wrap top">
+    <a class="name" href="/">Lonnie Taylor</a>
+    <nav aria-label="Main">
+      <a href="/#contact">Contact</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul>
+          <li class="on-phones"><a href="/#contact">Contact</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#library">Library</a></li>
+          <li><a href="/#about">About me</a></li>
+          <li><a href="/websites/">Websites</a></li>
+          <li><a href="https://www.linkedin.com/in/lonnietaylor/">LinkedIn</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+  <main>
+    <div class="dungeon sent"><div class="wrap">
+    <section class="room narrow found">
+      <div class="art letter" aria-hidden="true"></div>
+      <h1>Your letter is on its way</h1>
+      <p>Thanks for writing. I'll get back to you by email.</p>
+      <h2>While you wait</h2>
+      <!-- Copy an <li> to add a project or guide, with the same data-cookie name it has on the landing page -->
+      <ul class="done">
+        <li>
+          <a href="/projects/this-website/">How I directed AI to build this website</a> <span class="discovered" data-cookie="read-website" hidden>Undiscovered</span>
+          <p>It started as a plain white page. Here's how it became a dungeon, and what I turned down on the way.</p>
+        </li>
+        <li>
+          <a href="/projects/this-website/setup/">How to set up Claude with GitHub</a> <span class="discovered" data-cookie="read-setup" hidden>Undiscovered</span>
+          <p>Put a website online, keep control of what gets published, and test it for everyone.</p>
+        </li>
+      </ul>
+      <p class="onward"><a href="/">Back to the dungeon</a></p>
+    </section>
+    </div></div>
+  </main>
+  <footer><div class="wrap">
+    <p>Lonnie Taylor, Calgary.</p>
+    <p>Designed by me. Built with Claude. Hosted on GitHub.</p>
+  </div></footer>
+  <script src="/assets/menu.js"></script>
+  <script src="/assets/visited.js"></script>
+</body>
+</html>

@@ -1,0 +1,1468 @@
+/* The landing page: headline, map and dungeon */
+:root {
+  --s: 4; /* screen pixels per drawn pixel: drawings */
+  --b: 3; /* and brickwork */
+}
+body {
+  overflow: clip;
+}
+html {
+  overflow-x: clip;
+}
+.wrap {
+  width: min(100% - 2.5rem, 66rem);
+  margin-inline: auto;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+h1,
+.name {
+  font-family: var(--heading);
+  font-weight: 700;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+h2 {
+  font: 500 clamp(2.6rem, 5.5vw, 3.75rem)/1.05 var(--title);
+}
+h3 {
+  font-family: var(--heading);
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.top {
+  padding-block: 1.75rem;
+}
+.name {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+}
+
+/* Long words wrap when text is enlarged */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+/* ---------- The entrance ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 4vw, 3.5rem);
+}
+.intro h1 {
+  font-size: clamp(2.9rem, 5.7vw, 4.5rem);
+}
+.prompt {
+  white-space: nowrap;
+}
+.cursor {
+  display: inline-block;
+  width: 0.46em;
+  height: 0.74em;
+  margin-left: 0.14em;
+  vertical-align: -0.03em;
+  background: repeating-linear-gradient(var(--ember) 0 2px, rgb(223 140 67 / 0.28) 2px 4px);
+  box-shadow: 0 0 0.22em rgb(223 140 67 / 0.45);
+  animation:
+    blink 1.1s steps(1) 4,
+    vanish 1ms 4.95s forwards;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+} /* five blinks, then gone within 5 seconds */
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}
+/* The period appears when the cursor leaves the headline */
+.js .period:not(.shown) {
+  position: absolute;
+  opacity: 0;
+}
+/* home.js types this line out. The part still to come is there but see-through, so nothing moves and screen readers get it all */
+.untyped {
+  color: transparent;
+}
+/* Hides the line until the script takes over. If it never does, the line shows up anyway */
+.js #typed:not(.ready) {
+  animation: wait 1.5s steps(1);
+}
+@keyframes wait {
+  from {
+    color: transparent;
+  }
+}
+#typed .cursor {
+  position: absolute; /* takes up no room in the sentence */
+  margin: 0.4em 0 0 0.08em;
+  animation: none;
+}
+#typed.ready .cursor.finished {
+  animation:
+    blink 0.45s steps(1) 2,
+    vanish 1ms 0.9s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js #typed:not(.ready) {
+    animation: none;
+  }
+}
+.intro h1 + p {
+  margin-top: 1.4rem;
+  max-width: 29rem;
+  color: #cbc3ad;
+}
+.sheet {
+  filter: drop-shadow(0 18px 26px rgb(0 0 0 / 0.5));
+  transform: rotate(1.3deg);
+}
+.scroll {
+  padding: 5% 3% 3%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='500'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .016' numOctaves='4' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .1 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='600' height='500' filter='url(%23p)' opacity='.55'/%3E%3C/svg%3E")
+      center / cover,
+    #d8c59b;
+  box-shadow:
+    inset 0 0 70px rgb(92 56 20 / 0.5),
+    inset 0 0 14px rgb(70 40 12 / 0.45);
+  /* The torn edge of the paper */
+  /* prettier-ignore */
+  clip-path: polygon(
+    0% 0.2%, 2.5% 0.1%, 5% 0.3%, 7.5% 0.1%, 10% 0%, 12.5% 0.3%, 15% 0.7%, 17.5% 0.6%, 20% 0.6%,
+    22.5% 0.2%, 25% 0.4%, 27.5% 0.2%, 30% 0.1%, 32.5% 0.1%, 35% 0.2%, 37.5% 0.7%, 40% 0.6%, 42.5% 0.6%,
+    45% 0.6%, 47.5% 0.1%, 50% 0.2%, 52.5% 0.5%, 55% 0.5%, 57.5% 0.6%, 60% 0.7%, 62.5% 0.1%, 65% 0.5%,
+    67.5% 0.5%, 70% 0.4%, 72.5% 0.1%, 75% 0.4%, 77.5% 0.1%, 80% 0.7%, 82.5% 0.6%, 85% 0.4%, 87.5% 0.2%,
+    90% 0.7%, 92.5% 0.4%, 95% 0.7%, 97.5% 0.6%, 99.7% 0%, 99.8% 3.1%, 99.6% 6.2%, 99.7% 9.4%,
+    99.9% 12.5%, 99.8% 15.6%, 99.5% 18.8%, 100% 21.9%, 100% 25%, 99.6% 28.1%, 99.8% 31.2%, 99.7% 34.4%,
+    99.7% 37.5%, 99.8% 40.6%, 99.4% 43.8%, 99.9% 46.9%, 99.8% 50%, 99.9% 53.1%, 99.6% 56.2%,
+    99.8% 59.4%, 99.8% 62.5%, 99.6% 65.6%, 99.8% 68.8%, 99.7% 71.9%, 99.5% 75%, 99.9% 78.1%, 100% 81.2%,
+    99.9% 84.4%, 99.5% 87.5%, 99.6% 90.6%, 99.9% 93.8%, 99.8% 96.9%, 100% 99.9%, 97.5% 99.7%, 95% 100%,
+    92.5% 99.5%, 90% 99.3%, 87.5% 99.3%, 85% 99.4%, 82.5% 99.3%, 80% 100%, 77.5% 99.8%, 75% 99.3%,
+    72.5% 99.4%, 70% 99.7%, 67.5% 99.3%, 65% 99.5%, 62.5% 99.4%, 60% 99.8%, 57.5% 99.9%, 55% 99.7%,
+    52.5% 99.9%, 50% 99.7%, 47.5% 99.3%, 45% 99.8%, 42.5% 100%, 40% 100%, 37.5% 99.9%, 35% 99.4%,
+    32.5% 99.7%, 30% 99.8%, 27.5% 99.9%, 25% 99.3%, 22.5% 99.7%, 20% 99.8%, 17.5% 100%, 15% 100%,
+    12.5% 99.9%, 10% 99.5%, 7.5% 99.9%, 5% 100%, 2.5% 99.6%, 0.1% 100%, 0.6% 96.9%, 0.1% 93.8%,
+    0.3% 90.6%, 0.5% 87.5%, 0.2% 84.4%, 0.6% 81.2%, 0.3% 78.1%, 0.1% 75%, 0.2% 71.9%, 0% 68.8%,
+    0.3% 65.6%, 0.1% 62.5%, 0.5% 59.4%, 0.5% 56.2%, 0.3% 53.1%, 0% 50%, 0.2% 46.9%, 0.1% 43.8%,
+    0.1% 40.6%, 0.1% 37.5%, 0.5% 34.4%, 0.1% 31.2%, 0% 28.1%, 0.6% 25%, 0.3% 21.9%, 0.6% 18.8%,
+    0.2% 15.6%, 0.5% 12.5%, 0.4% 9.4%, 0.5% 6.2%, 0.4% 3.1%
+  );
+}
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* The map draws itself over five seconds, in the order it was explored */
+.fog {
+  filter: blur(3px);
+}
+/* When each stretch of the map draws itself in, and for how long */
+.fog :nth-child(1) {
+  transition: stroke-dashoffset 1s linear 0.2s;
+}
+.fog :nth-child(2) {
+  transition: stroke-dashoffset 1.15s linear 0.2s;
+}
+.fog :nth-child(3) {
+  transition: stroke-dashoffset 0.35s linear 1.15s;
+}
+.fog :nth-child(4) {
+  transition: stroke-dashoffset 0.85s linear 1.5s;
+}
+.fog :nth-child(5) {
+  transition: stroke-dashoffset 0.85s linear 1.6s;
+}
+.fog :nth-child(6) {
+  transition: stroke-dashoffset 0.55s linear 2.35s;
+}
+.fog :nth-child(7) {
+  transition: stroke-dashoffset 0.65s linear 2.6s;
+}
+.fog :nth-child(8) {
+  transition: stroke-dashoffset 0.85s linear 3.2s;
+}
+.fog :nth-child(9) {
+  transition: stroke-dashoffset 0.55s linear 4.05s;
+}
+.fog :nth-child(10) {
+  transition: stroke-dashoffset 0.35s linear 4.5s;
+}
+.fog path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.js .map:not(.found) .fog path {
+  stroke-dashoffset: 1;
+}
+.rest {
+  transition: opacity 0.4s linear 4.55s;
+}
+.js .map:not(.found) .rest {
+  opacity: 0;
+}
+.map text {
+  font-family: var(--heading);
+  font-weight: 400;
+}
+
+/* ---------- The page is a floor plan: rooms joined by hallways ---------- */
+.dungeon {
+  position: relative;
+  --field: #1a1814; /* a warmer shade for the form boxes */
+  margin-top: calc(var(--b) * 12px);
+  padding-top: calc(var(--b) * 10px);
+}
+/* How dark the night has become, from 0 to 1 */
+@property --night {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+/* The top of the castle wall, with the night sky behind it. The sky is lightest where it meets the wall */
+.dungeon::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  z-index: -3;
+  height: 120rem;
+  background:
+    url(/art/battlements.png) center bottom / calc(var(--b) * 96px) repeat-x,
+    linear-gradient(rgb(4 5 9 / var(--night)) 0 0),
+    url(/art/sky.png) center bottom / calc(var(--b) * 4px) repeat-x,
+    #0b1020;
+  image-rendering: pixelated;
+}
+/* Once the gate is open, going back to the top sets off one shooting star */
+.shooting-star {
+  position: absolute;
+  top: -2.75rem;
+  left: calc(50% + 14vw);
+  z-index: -2;
+  width: calc(var(--b) * 44px);
+  height: calc(var(--b) * 12px);
+  background: url(/art/shooting-star.png) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+  opacity: 0;
+  pointer-events: none;
+  animation: shoot 1s linear 0.6s;
+}
+@keyframes shoot {
+  15%,
+  65% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(-34vw, 8.5vw);
+  }
+}
+/* As the gate opens, the sky goes black and leaves its fire as the only light */
+.dungeon:has(.gate.found)::before {
+  --night: 0.94;
+  transition: --night 2.4s linear 0.4s;
+}
+/* and the rooms brighten with it */
+.dungeon:has(.gate.found) .room {
+  --room: #25221b;
+  transition: --room 2.4s linear 0.4s;
+}
+.menu summary {
+  background: #070a13;
+} /* so no star shows inside the button */
+/* Stars, kept away from the words */
+.intro {
+  position: relative;
+}
+.intro::before,
+.intro::after {
+  content: "";
+  position: absolute;
+  inset: -8rem calc(50% - 50vw) 0;
+  z-index: -2;
+  background: url(/art/stars.png?3) center top / calc(var(--b) * 320px);
+  image-rendering: pixelated;
+  -webkit-mask: radial-gradient(ellipse 40rem 70% at 33% 62%, transparent 72%, #000);
+  mask: radial-gradient(ellipse 40rem 70% at 33% 62%, transparent 72%, #000);
+}
+.intro::after {
+  background-image: url(/art/stars-two.png?2);
+}
+/* A slight twinkle, only while the sky is on screen */
+.intro.lit::before {
+  animation: twinkle 2.2s ease-in-out infinite alternate;
+}
+.intro.lit::after {
+  animation: twinkle 1.7s ease-in-out -0.9s infinite alternate;
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.12;
+  }
+}
+/* One wall for the dungeon and the footer, so the rows of brick always line up. The page cuts off the extra */
+.dungeon::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -60rem;
+  z-index: -2;
+  background: #0d0e17 url(/art/bricks.png) center top / calc(var(--b) * 96px);
+  image-rendering: pixelated;
+}
+
+/* Every drawing is a strip of frames, stacked top to bottom */
+.art {
+  --at: calc(var(--s) * var(--h) * -1px); /* height of one frame */
+  width: calc(var(--s) * var(--w) * 1px);
+  height: calc(var(--s) * var(--h) * 1px);
+  margin: 0 auto;
+  background: var(--art) center calc(var(--at) * var(--rest)) / calc(var(--s) * var(--w) * 1px) auto no-repeat;
+  image-rendering: pixelated;
+  /* Old monitor effect: the last number is how dark each scan line is */
+  --scan: repeating-linear-gradient(
+    #000 0 calc(var(--s) * 1px - 1px),
+    rgb(0 0 0 / 0.72) 0 calc(var(--s) * 1px)
+  );
+  -webkit-mask-image: var(--scan);
+  mask-image: var(--scan);
+}
+@keyframes play {
+  from {
+    background-position-y: calc(var(--at) * var(--from));
+  }
+  to {
+    background-position-y: calc(var(--at) * var(--to));
+  }
+}
+@keyframes loop {
+  from {
+    background-position-y: calc(var(--at) * var(--from2));
+  }
+  to {
+    background-position-y: calc(var(--at) * var(--to2));
+  }
+}
+
+.gate {
+  --art: url(/art/castle-gate.png?2);
+  --w: 72;
+  --h: 50;
+  --rest: 10;
+  --from: 0;
+  --to: 9;
+  --from2: 10;
+  --to2: 14;
+}
+/* The gate starts shut and dark. The torches catch and the light grows as it opens */
+.js .gate:not(.found) {
+  background-position-y: 0;
+}
+.js .gate.found {
+  animation:
+    play 2.4s steps(9) 0.4s backwards,
+    loop 0.6s steps(4) 2.8s 3;
+}
+
+/* The color of the rooms. It warms up as the gate opens */
+@property --room {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #151714;
+}
+.room {
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(0.8rem, 5vw, 4rem) clamp(2rem, 5vw, 3.5rem);
+  border: calc(var(--b) * 8px) solid #404559;
+  border-image: url(/art/frame.png) 8 / calc(var(--b) * 8px) round;
+  --room: var(--page);
+  background: var(--room) padding-box;
+}
+.room .art {
+  margin-bottom: 1.25rem;
+}
+.shelf {
+  --art: url(/art/library.png);
+  --w: 56;
+  --h: 54;
+  --rest: 5;
+  --from: 0;
+  --to: 5;
+  --from2: 5;
+  --to2: 9;
+}
+.js .room:not(.found) .shelf {
+  background-position-y: 0;
+}
+.js .found .shelf {
+  animation:
+    play 1.2s steps(5) 0.3s backwards,
+    loop 1s steps(4) 1.5s 3;
+}
+.chest {
+  --art: url(/art/chest.png);
+  --w: 52;
+  --h: 44;
+  --rest: 7;
+  --from: 0;
+  --to: 5;
+  --from2: 5;
+  --to2: 8;
+}
+.js .room:not(.found) .chest {
+  background-position-y: 0;
+}
+.js .found .chest {
+  animation:
+    play 1s steps(5) 0.3s backwards,
+    loop 0.9s steps(3) 1.3s 3;
+}
+.wizard {
+  --art: url(/art/wizard.png);
+  --w: 56;
+  --h: 56;
+  --rest: 4;
+  --from: 0;
+  --to: 4;
+  --from2: 4;
+  --to2: 8;
+}
+.js .room:not(.found) .wizard {
+  background-position-y: 0;
+}
+.js .found .wizard {
+  animation:
+    play 0.8s steps(4) 0.3s backwards,
+    loop 0.9s steps(4) 1.1s 3;
+}
+.coins {
+  --art: url(/art/coins.png);
+  --w: 264;
+  --h: 26;
+  --rest: 0;
+  --from: 0;
+  --to: 12;
+}
+#contact .coins {
+  width: auto;
+  margin: 2rem calc(-1 * clamp(0.8rem, 5vw, 4rem)) 0;
+}
+.coins.lit {
+  animation: play 5s steps(12) infinite;
+}
+
+/* The page you see after sending a letter: it folds, gets a wax seal and grows wings */
+.letter {
+  --art: url(/art/letter.png);
+  --w: 72;
+  --h: 52;
+  --rest: 9;
+  --from: 0;
+  --to: 9;
+  --from2: 9;
+  --to2: 13;
+}
+.js .found .letter {
+  animation:
+    play 2.7s steps(9) 0.3s backwards,
+    loop 0.6s steps(4) 3s 3;
+}
+@media (max-width: 24rem) {
+  .letter {
+    --s: 3;
+  }
+}
+.sent .wrap {
+  padding-block: clamp(1.5rem, 5vw, 3.5rem);
+}
+.sent h1,
+.sent h2,
+.sent h1 + p {
+  text-align: center;
+}
+.sent h1 {
+  font: 500 clamp(2.6rem, 7vw, 3.75rem)/1.05 var(--title);
+}
+.sent h1 + p {
+  margin-top: 0.6rem;
+  color: var(--bone-dim);
+}
+.sent h2 {
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--edge);
+  font: 700 1.85rem/1.15 var(--heading);
+}
+.sent .done {
+  margin-top: 1.25rem;
+}
+.onward {
+  margin-top: 2rem;
+}
+
+/* An invisible button over the chest */
+.secret,
+.secret:hover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+.secret:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Hallways: the first door opens, footsteps cross, then the second door opens */
+.hall {
+  --art: url(/art/oak-door.png?3);
+  --w: 44;
+  --h: 48;
+  --s: 3;
+  --rest: 10;
+  --from: 0;
+  --to: 10;
+}
+/* Doorways cut through the stone border of the rooms they join */
+.gate,
+.hall {
+  position: relative;
+  z-index: 1;
+  margin-bottom: calc(var(--b) * -8px);
+}
+.hall {
+  margin-top: calc(var(--b) * -8px);
+}
+.js .hall:not(.found) {
+  background-position-y: 0;
+}
+.js .hall.found {
+  animation: play 2.6s steps(10) 0.1s backwards;
+}
+
+/* A wooden signpost stands on the bricks by the door to the last room. It sits behind everything, so it takes up no space */
+#about {
+  position: relative;
+  isolation: isolate;
+}
+.signpost {
+  position: absolute;
+  z-index: -1;
+  right: clamp(0.25rem, 3vw, 2.5rem);
+  bottom: 0;
+  width: 88px;
+  height: 84px;
+  background: url(/art/signpost.png) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+.signpost span {
+  position: absolute;
+  left: 45px;
+  top: 38px;
+  translate: -50% -50%;
+  rotate: -13deg;
+  color: #1f0f06;
+  font: 700 14px/1 var(--heading);
+  white-space: nowrap;
+}
+@media (max-width: 27rem) {
+  #about .correct {
+    padding-bottom: 2.75rem;
+  }
+} /* room for the signpost on phones */
+@media (max-width: 22.5rem) {
+  #about {
+    padding-bottom: 5.75rem;
+  }
+  #about .correct {
+    padding-bottom: 0;
+  }
+}
+
+/* Things that grow out of the stone, and creatures that climb out, the longer someone stays */
+.room {
+  position: relative;
+}
+.life {
+  --cell: calc(var(--b) * 16px);
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+  width: var(--cell);
+  height: var(--cell);
+  pointer-events: none;
+  image-rendering: pixelated;
+  background: url(/art/growth.png) calc(var(--cell) * -1 * var(--kind))
+    calc(var(--cell) * -1 * var(--frame)) / calc(var(--cell) * 3) auto no-repeat;
+  transition: background-position 1.2s steps(2);
+}
+.life.above {
+  bottom: calc(100% + var(--b) * 8px);
+} /* on top of a room's wall instead of on its floor */
+.dungeon > .life {
+  bottom: 100%;
+} /* on top of the castle wall */
+.creature {
+  --frame: 4;
+  background-image: url(/art/creatures.png);
+  animation:
+    climb 1.4s steps(4) backwards,
+    blink-eyes var(--wait, 9s) steps(1) 3s infinite;
+}
+@keyframes climb {
+  from {
+    background-position-y: 0;
+  }
+}
+/* A quick blink every 8 to 14 seconds */
+@keyframes blink-eyes {
+  0% {
+    background-position-y: calc(var(--cell) * -6);
+  }
+  2%,
+  100% {
+    background-position-y: calc(var(--cell) * -4);
+  }
+}
+
+/* Parts of the page gather dust once they've been left behind: a little at first, then cobwebs and rubble.
+   Everything sits behind the words, in corners and along floors. home.js sets how neglected each part is */
+.room {
+  isolation: isolate;
+}
+.room[data-neglect]::before,
+.neglect {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.room[data-neglect="1"]::before {
+  background:
+    url(/art/web-small.png) 0 0 / calc(var(--b) * 17px) no-repeat,
+    url(/art/dust.png) left bottom / calc(var(--b) * 160px) repeat-x;
+}
+.room[data-neglect="2"]::before {
+  background:
+    url(/art/web-big.png) 0 0 / calc(var(--b) * 40px) no-repeat,
+    url(/art/web-right.png) right top / calc(var(--b) * 27px) no-repeat,
+    url(/art/rubble.png) left bottom / calc(var(--b) * 224px) repeat-x;
+}
+/* The same for the top of the castle wall */
+.neglect {
+  inset: auto 0 100%;
+  height: calc(var(--b) * 12px);
+  background: url(/art/wall-web.png) center bottom / calc(var(--b) * 192px) repeat-x;
+}
+.neglect[data-neglect="2"] {
+  background-image: url(/art/wall-webs.png);
+}
+
+/* Vines creep down the side walls of each room, for anyone who stays even longer. They keep to the stone, away from the words */
+.vine {
+  --leaf: calc(var(--b) * 16px);
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--b) * -8px);
+  left: calc(var(--b) * -12px);
+  width: var(--leaf);
+  height: var(--length);
+  background: url(/art/vine.png) 0 0 / 100% auto repeat-y;
+  image-rendering: pixelated;
+  pointer-events: none;
+  animation: creep 25s steps(50) backwards;
+}
+.vine.right {
+  right: calc(var(--b) * -12px);
+  left: auto;
+  transform: scaleX(-1);
+}
+.vine::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  height: calc(var(--b) * 10px);
+  background: url(/art/vine-tip.png) 0 0 / 100% 100%;
+}
+@keyframes creep {
+  from {
+    height: 0;
+  }
+}
+/* Holds each vine where it is until the animations play again */
+.paused .vine {
+  animation-play-state: paused;
+}
+
+/* Water drips beside the hallway to the library: a bead swells under the stone, falls, and ripples the puddle below */
+.drip {
+  --p: calc(var(--b) * 1px);
+  position: absolute;
+  z-index: 1;
+  left: calc(50% + 66px + var(--p) * 3);
+  bottom: calc(100% + var(--p) * 5);
+  width: calc(var(--p) * 24);
+  height: calc(144px - var(--p) * 13); /* from the room above down to the ledge */
+  background: url(/art/drop.png) 50% -2rem / calc(var(--p) * 4) auto no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.drip::before,
+.drip::after {
+  content: "";
+  position: absolute;
+  background: 0 0 / 100% auto no-repeat;
+}
+.drip::before {
+  left: calc(var(--p) * 8);
+  top: 0;
+  width: calc(var(--p) * 8);
+  height: calc(var(--p) * 6);
+  background-image: url(/art/bead.png);
+}
+.drip::after {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(var(--p) * 10);
+  background-image: url(/art/puddle.png);
+}
+.drip.lit {
+  animation: fall 6s infinite;
+}
+.drip.lit::before {
+  animation: swell 6s step-end infinite;
+}
+.drip.lit::after {
+  animation: ripple 6s step-end infinite;
+}
+@keyframes swell {
+  0%,
+  62%,
+  100% {
+    background-position-y: 0;
+  }
+  15% {
+    background-position-y: calc(var(--p) * -6);
+  }
+  35% {
+    background-position-y: calc(var(--p) * -12);
+  }
+  52% {
+    background-position-y: calc(var(--p) * -18);
+  }
+}
+@keyframes fall {
+  0%,
+  61.9% {
+    background-position-y: -2rem;
+  }
+  62% {
+    background-position-y: calc(var(--p) * 3);
+    animation-timing-function: ease-in;
+  }
+  69.9% {
+    background-position-y: calc(100% - var(--p) * 3);
+  }
+  70%,
+  100% {
+    background-position-y: -2rem;
+  }
+}
+@keyframes ripple {
+  0%,
+  87%,
+  100% {
+    background-position-y: 0;
+  }
+  70% {
+    background-position-y: calc(var(--p) * -10);
+  }
+  72.5% {
+    background-position-y: calc(var(--p) * -20);
+  }
+  76% {
+    background-position-y: calc(var(--p) * -30);
+  }
+  81% {
+    background-position-y: calc(var(--p) * -40);
+  }
+}
+
+/* The long drip in About me falls from the ceiling to the floor, halfway between the wall and the words */
+.drip.long {
+  --from-wall: calc((100% - 42rem) / 4);
+  left: calc(var(--from-wall) - var(--p) * 12);
+  top: 0;
+  bottom: 0;
+  height: auto;
+}
+.drip.long.lit {
+  animation: fall-far 8s infinite;
+}
+.drip.long.lit::before {
+  animation: swell-far 8s step-end infinite;
+}
+.drip.long.lit::after {
+  animation: ripple-far 8s step-end infinite;
+}
+@keyframes swell-far {
+  0%,
+  50%,
+  100% {
+    background-position-y: 0;
+  }
+  12% {
+    background-position-y: calc(var(--p) * -6);
+  }
+  28% {
+    background-position-y: calc(var(--p) * -12);
+  }
+  42% {
+    background-position-y: calc(var(--p) * -18);
+  }
+}
+@keyframes fall-far {
+  0%,
+  49.9% {
+    background-position-y: -2rem;
+  }
+  50% {
+    background-position-y: calc(var(--p) * 3);
+    animation-timing-function: ease-in;
+  }
+  67.9% {
+    background-position-y: calc(100% - var(--p) * 3);
+  }
+  68%,
+  100% {
+    background-position-y: -2rem;
+  }
+}
+@keyframes ripple-far {
+  0%,
+  82%,
+  100% {
+    background-position-y: 0;
+  }
+  68% {
+    background-position-y: calc(var(--p) * -10);
+  }
+  70.5% {
+    background-position-y: calc(var(--p) * -20);
+  }
+  73% {
+    background-position-y: calc(var(--p) * -30);
+  }
+  77% {
+    background-position-y: calc(var(--p) * -40);
+  }
+}
+/* A mouse comes out to drink from the puddle. It looks up as each drop falls */
+.mouse {
+  --row: calc(var(--p) * -12); /* height of one frame */
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--p) * 20);
+  width: calc(var(--p) * 18);
+  height: calc(var(--p) * 12);
+  background: url(/art/mouse.png) 0 calc(var(--row) * 3) / 100% auto no-repeat;
+  animation: climb-out 1.2s steps(3) backwards;
+}
+.drip.long.lit .mouse {
+  animation:
+    drink 8s step-end infinite,
+    climb-out 1.2s steps(3) backwards;
+}
+@keyframes climb-out {
+  from {
+    background-position-y: 0;
+  }
+  to {
+    background-position-y: calc(var(--row) * 3);
+  }
+}
+@keyframes drink {
+  0%,
+  8%,
+  16%,
+  24%,
+  32%,
+  84%,
+  92% {
+    background-position-y: calc(var(--row) * 5);
+  }
+  4%,
+  12%,
+  20%,
+  28%,
+  88%,
+  96% {
+    background-position-y: calc(var(--row) * 6);
+  }
+  36%,
+  46%,
+  74% {
+    background-position-y: calc(var(--row) * 3);
+  }
+  44%,
+  72% {
+    background-position-y: calc(var(--row) * 4);
+  }
+}
+/* On smaller screens it runs right beside the wall, which hides the far side of the puddle */
+@media (max-width: 60rem) {
+  .drip.long {
+    --from-wall: 10px;
+    clip-path: inset(0 -8rem 0 calc(var(--p) * 12 - 10px));
+  }
+}
+
+/* Quest marker beside the project in progress. It bobs three times when you reach it */
+.quest {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.quest span {
+  min-width: 0;
+}
+.quest .marker {
+  flex: none;
+  width: 28px;
+  height: 44px;
+  background: url(/art/marker.png) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+.marker.found {
+  animation: bob 1.4s steps(6) 3;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+#projects h2,
+#library h2,
+#contact h2,
+#contact h2 + p {
+  text-align: center;
+}
+#contact {
+  padding-bottom: 0;
+  /* The coins glow, brightest just above the pile */
+  background:
+    radial-gradient(
+        ellipse 100% 14rem at 50% 100%,
+        rgb(255 190 80 / 0.4),
+        rgb(223 140 67 / 0.15) 60%,
+        transparent
+      )
+      padding-box no-repeat,
+    var(--room) padding-box;
+}
+/* No movement for anyone who limits animation on their device, or picks Pause animations in the menu */
+@media (prefers-reduced-motion: reduce) {
+  .art,
+  .dungeon::before,
+  .dungeon .room,
+  .shooting-star,
+  .intro::before,
+  .intro::after,
+  .marker,
+  .fog *,
+  .drip,
+  .drip::before,
+  .drip::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.paused :is(.art, .cursor, .marker, .fog *, .drip, .mouse, .life),
+.paused .dungeon::before,
+.paused .dungeon .room,
+.paused .shooting-star,
+.paused .intro::before,
+.paused .intro::after,
+.paused .drip::before,
+.paused .drip::after {
+  transition: none !important;
+  animation: none !important;
+}
+.paused .cursor {
+  opacity: 0;
+}
+
+/* The button looks like the links above it */
+.menu button {
+  width: 100%;
+  margin: 0.4rem 0 0;
+  padding: 0.6rem 1.25rem 0.45rem;
+  border-top: 1px solid #a98f5f;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.menu button:hover,
+.menu button:focus-visible {
+  background: var(--note);
+  color: var(--rust);
+  outline: 0;
+  box-shadow: inset 5px 0 var(--rust);
+}
+
+/* ---------- Projects ---------- */
+.done {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.done li + li {
+  margin-top: 1.75rem;
+}
+.done a {
+  font: 700 1.75rem/1.2 var(--heading);
+}
+.discovered {
+  margin-left: 0.6rem;
+  color: var(--bone-dim);
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+.discovered::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.45em;
+  border: 2px dashed;
+}
+.discovered.read {
+  color: var(--ember);
+}
+.discovered.read::before {
+  content: "";
+  display: inline-block;
+  width: 0.35em;
+  height: 0.7em;
+  border: solid;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-0.1em) rotate(42deg);
+}
+.done p {
+  max-width: 38rem;
+  margin-top: 0.5rem;
+}
+.project + .done {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding-top: clamp(2rem, 5vw, 3rem);
+  border-top: 1px solid var(--edge);
+}
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(1.75rem, 5vw, 4rem);
+  margin-top: 1.75rem;
+}
+.project h3 + p {
+  margin-top: 0.8rem;
+}
+.status {
+  margin-top: 0.9rem;
+  font-weight: 700;
+}
+.project h4 {
+  margin: 0 0 0.9rem;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.project h4 + .unit {
+  margin: -0.4rem 0 0.8rem;
+  line-height: 1.4;
+}
+.bars {
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-right: 2.25rem;
+}
+/* 38.1 is the biggest percentage in the chart, so that bar fills the space. Change it if the numbers change */
+.bar {
+  flex: none;
+  width: calc(var(--v) / 38.1 * 100%);
+  height: 1.1rem;
+  background: #77705a;
+}
+.few .bar {
+  background: var(--ember);
+}
+.few {
+  font-weight: 700;
+}
+.source {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--bone-dim);
+}
+
+/* ---------- About, and its quiz ---------- */
+.quiz {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  border-top: 1px solid var(--edge);
+}
+.quiz[hidden] {
+  display: none;
+}
+.quiz fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0 1.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.quiz legend {
+  margin-bottom: 0.3rem;
+  padding: 0;
+  font: 700 1.375rem/1.2 var(--heading);
+}
+.quiz label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.3rem 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+.quiz label:hover {
+  color: var(--ember);
+}
+.quiz button {
+  margin-top: 0.6rem;
+  padding: 0.25rem 1.1rem 0.35rem;
+  font-size: 1.125rem;
+}
+.quiz input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  translate: 0 0.12rem;
+  accent-color: var(--ember);
+}
+.correct .lock {
+  margin-bottom: 0.5rem;
+}
+.correct {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--edge);
+  text-align: center;
+  outline: 0;
+}
+.text .correct p {
+  margin: 0;
+  font: 700 1.375rem/1.2 var(--heading);
+  color: var(--ember);
+}
+.try-again {
+  max-width: 42rem;
+  margin: 0 auto 1.5rem;
+  padding: 0.8rem 1.1rem;
+  border: 2px solid var(--ember);
+  background: var(--field);
+  text-align: center;
+  scroll-margin-top: 1.5rem;
+  outline: 0;
+}
+.lock {
+  --art: url(/art/door-lock.png);
+  --w: 58;
+  --h: 62;
+  --s: 2;
+  --rest: 8;
+  --from: 0;
+  --to: 8;
+  --from2: 8;
+  --to2: 12;
+  animation:
+    play 1.9s steps(8) 0.5s backwards,
+    loop 0.8s steps(4) 2.4s 3;
+}
+.text {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+.text h2 {
+  text-align: center;
+}
+.text p {
+  margin-top: 1rem;
+}
+
+/* ---------- Contact ---------- */
+.narrow {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.narrow h2 + p {
+  margin-top: 0.6rem;
+  color: var(--bone-dim);
+}
+label {
+  display: block;
+  margin: 1.1rem 0 0.3rem;
+  font-weight: 700;
+}
+form input[type="text"],
+form input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid #837d64;
+  border-radius: 0;
+  background: var(--field);
+  color: var(--bone);
+  font: inherit;
+}
+textarea {
+  display: block;
+  height: 14rem;
+  min-height: 14rem;
+  resize: vertical;
+}
+@media (pointer: coarse) {
+  textarea {
+    resize: none;
+  }
+} /* no drag handle on touch screens, where scrolling can catch it */
+.h-captcha {
+  min-height: 78px;
+  margin-top: 1.4rem;
+}
+/* The CAPTCHA box is a fixed 303px wide, so shrink it on narrow phones */
+@media (max-width: 400px) {
+  .h-captcha {
+    width: 303px;
+    transform: scale(0.88);
+    transform-origin: 0 0;
+    margin-right: -100px;
+  }
+}
+@media (max-width: 345px) {
+  .h-captcha {
+    transform: scale(0.76);
+  }
+}
+button {
+  margin-top: 1.1rem;
+  padding: 0.45rem 2rem 0.55rem;
+  border: 0;
+  background: var(--ember);
+  color: #1a130a;
+  font: 700 1.375rem/1.35 var(--heading);
+  cursor: pointer;
+}
+button:hover {
+  background: #f0a661;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+#form-result {
+  margin-top: 0.8rem;
+  font-weight: 700;
+}
+footer {
+  padding-block: 3.5rem 2rem;
+  font-size: 1.125rem;
+  color: var(--bone);
+}
+
+@media (max-width: 56rem) {
+  .intro,
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet {
+    max-width: 30rem;
+  }
+}
+
+/* Phones held upright: no map, so the projects are a short scroll away */
+@media (orientation: portrait) and (max-width: 40rem) {
+  .sheet {
+    display: none;
+  }
+}
+
+/* Phones: chart labels above the bars, so the bars have room */
+@media (max-width: 30rem) {
+  .bars li {
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+}
+
+/* Phones: smaller bricks */
+@media (max-width: 48rem) {
+  :root {
+    --b: 2;
+  }
+}
+
+/* Phones held sideways: map beside the headline, smaller drawings */
+@media (orientation: landscape) and (max-height: 31rem) and (min-width: 34rem) {
+  .top {
+    padding-block: 0.75rem;
+  }
+  .intro {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 1.75rem;
+    padding-block: 0.5rem 2rem;
+  }
+  .intro h1 {
+    font-size: 2.1rem;
+  }
+  .intro h1 + p {
+    margin-top: 0.8rem;
+    font-size: 1.1875rem;
+    line-height: 1.4;
+  }
+  .sheet {
+    max-width: 21rem;
+  }
+  :root {
+    --s: 3;
+    --b: 2;
+  }
+}
+
+/* ---------- Printing: dark text on white, no drawings ---------- */
+@media print {
+  .untyped {
+    color: inherit;
+  }
+  :root {
+    color-scheme: light;
+    --page: #fff;
+    --bone: #000;
+    --bone-dim: #333;
+  }
+  .dungeon .room {
+    --room: #fff !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+  .top nav,
+  .art,
+  .dungeon::before,
+  .dungeon::after,
+  .intro::before,
+  .intro::after,
+  .marker,
+  .cursor,
+  .sheet,
+  #contact,
+  .quiz,
+  .correct,
+  .try-again,
+  .signpost,
+  .life,
+  .vine,
+  .neglect,
+  .room::before,
+  .drip {
+    display: none !important;
+  }
+  .dungeon {
+    background: none;
+    margin: 0;
+    padding: 0;
+  }
+  .intro,
+  .project {
+    display: block;
+  }
+  .intro,
+  .room {
+    padding: 0;
+    margin-top: 1.5rem;
+    border: 0;
+    background: none;
+  }
+  .intro h1 + p,
+  .narrow h2 + p,
+  .source,
+  footer,
+  .done p {
+    color: #333;
+  }
+  h1 {
+    font-size: 24pt !important;
+  }
+  h2 {
+    font-size: 18pt;
+  }
+  h3,
+  .done a {
+    font-size: 14pt;
+  }
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  .bar {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  a {
+    text-decoration-color: #999;
+  }
+}

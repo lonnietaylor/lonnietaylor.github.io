@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!--
+  You found the secret door.
+
+  I used Claude to build this site and keep it updated on GitHub.
+  I know HTML, CSS and JavaScript, and I used to teach them, but I'd
+  rather spend my time on the data than on building my own website.
+
+  Lonnie
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lonnie Taylor | Data Analysis and Reporting in Calgary</title>
+  <meta name="description" content="Lonnie Taylor works with data after 20 years of managing stores, and is a trained web designer. See his projects, or ask about data analysis roles in Calgary.">
+  <link rel="canonical" href="https://www.lonnietaylor.ca/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/art/icon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/art/touch-icon.png">
+  <!-- What shows when someone shares a link to this page -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lonnie Taylor">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="Lonnie Taylor | Dungeon Crawling Through Data">
+  <meta property="og:description" content="Lonnie Taylor works with data after 20 years of managing stores, and is a trained web designer. See his projects, or ask about data analysis roles in Calgary.">
+  <meta property="og:url" content="https://www.lonnietaylor.ca/">
+  <meta property="og:image" content="https://www.lonnietaylor.ca/art/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A lit castle gate beside the words: I spent 20 years making store decisions. Now I work with data.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Tells search engines who and what this page is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.lonnietaylor.ca/#website",
+        "name": "Lonnie Taylor",
+        "url": "https://www.lonnietaylor.ca/",
+        "inLanguage": "en-CA",
+        "publisher": {
+          "@id": "https://www.lonnietaylor.ca/#lonnie"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.lonnietaylor.ca/#lonnie",
+        "name": "Lonnie Taylor",
+        "url": "https://www.lonnietaylor.ca/",
+        "sameAs": [
+          "https://www.linkedin.com/in/lonnietaylor/"
+        ],
+        "image": "https://www.lonnietaylor.ca/art/share.png",
+        "description": "20 years in retail management, now working in data analysis. Trained web designer who taught HTML, CSS and JavaScript.",
+        "homeLocation": {
+          "@type": "City",
+          "name": "Calgary, Alberta"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "SAIT"
+        },
+        "knowsAbout": [
+          "Data analysis",
+          "Reporting",
+          "Excel",
+          "Retail management",
+          "Web design",
+        "Web development",
+        "HTML, CSS and JavaScript"
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Grenze:wght@400;500;700&family=Grenze+Gotisch:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/base.css?3">
+  <link rel="stylesheet" href="/assets/home.css?23">
+  <!-- Lets the styles hide each drawing until it plays. Runs first so nothing flashes -->
+  <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+</head>
+<body data-visited="seen-dungeon">
+  <header class="wrap top">
+    <a class="name" href="/">Lonnie Taylor</a>
+    <nav aria-label="Main">
+      <a href="#contact">Contact</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul>
+          <li class="on-phones"><a href="#contact">Contact</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#library">Library</a></li>
+          <li><a href="#about">About me</a></li>
+          <li><a href="/websites/">Websites</a></li>
+          <li><a href="https://www.linkedin.com/in/lonnietaylor/">LinkedIn</a></li>
+          <!-- Shown by home.js, since it needs a script to work -->
+          <li><button type="button" id="pause" hidden>Pause animations</button></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap intro">
+      <div>
+        <h1>I spent 20 years making store decisions. Now I work with <span class="prompt">data<span class="period">.</span><span class="cursor" aria-hidden="true"></span></span></h1>
+        <p id="typed">I ask practical questions, find the numbers, and explain what they mean in plain language.</p>
+        <p class="status">I'm looking for a data analysis or reporting role in Calgary.</p>
+      </div>
+      <div class="sheet"><div class="scroll"><svg class="map" viewBox="0 0 480 384" role="img" aria-label="Hand-drawn map on old paper. A small Teaching room, 2.5 years, leads to a larger Retail room, 20 years. A ladder, with the note: found a ladder, leads to a Data room that is now being explored. A side room off Data is marked Projects.">
+        <!-- Wide white strokes that uncover the map, in the order it was explored -->
+        <defs><mask id="fog" maskUnits="userSpaceOnUse" x="-10" y="-10" width="500" height="404"><g class="fog" fill="none" stroke="#fff"><path pathLength="1" stroke-width="66" d="M-10 98H190"/><path pathLength="1" stroke-width="42" d="M-10 52H270"/><path pathLength="1" stroke-width="76" d="M152 110V172"/><path pathLength="1" stroke-width="140" d="M66 230H219"/><path pathLength="1" stroke-width="44" d="M88 290H285"/><path pathLength="1" stroke-width="78" d="M186 130H290"/><path pathLength="1" stroke-width="56" d="M204 205H302"/><path pathLength="1" stroke-width="162" d="M284 190H482"/><path pathLength="1" stroke-width="176" d="M365 266V386"/><path pathLength="1" stroke-width="56" d="M434 78V4"/><rect class="rest" x="-10" y="-10" width="500" height="404" fill="#fff" stroke="none"/></g></mask></defs>
+        <g mask="url(#fog)"><g fill="none" stroke="#3a2415" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Shading, walls, unexplored walls, steps, doors -->
+          <path stroke="#94683f" stroke-width="1.44" d="M52.8 92.6L55.2 76.2M57.8 92.6L60.9 76.7M62.2 92.6L64.6 75.4M68.0 92.6L69.9 75.2M77.7 92.6L80.1 75.7M82.6 92.6L84.3 76.2M86.1 92.6L89.4 76.5M92.4 92.6L95.3 75.6M101.0 92.6L103.4 75.1M105.8 92.6L109.3 76.5M101.3 188.6L104.6 171.4M105.1 188.6L108.6 171.4M110.1 188.6L113.4 172.1M115.6 188.6L118.1 172.5M125.8 188.6L127.6 171.0M128.8 188.6L133.4 170.9M135.1 188.6L137.7 171.5M140.2 188.6L141.5 171.1M148.8 188.6L150.8 172.5M153.3 188.6L155.9 170.9M159.0 188.6L161.5 172.1M163.9 188.6L167.1 172.8M173.2 188.6L175.1 171.8M177.1 188.6L179.7 171.8M183.1 188.6L184.9 171.4M187.3 188.6L190.9 171.9M197.1 188.6L200.3 171.6M202.4 188.6L205.5 171.0M207.6 188.6L210.0 171.1M211.5 188.6L214.8 172.7M100.6 212.6L103.9 196.6M106.4 212.6L109.5 195.8M111.0 212.6L113.0 196.3M116.3 212.6L118.8 196.3M124.3 212.6L128.5 196.8M130.7 212.6L132.7 196.4M134.3 212.6L138.4 196.6M139.3 212.6L141.7 195.7M149.0 212.6L152.3 195.8M152.8 212.6L157.3 195.0M159.3 212.6L160.9 195.5M164.2 212.6L165.8 195.1M172.9 212.6L176.2 196.5M178.2 212.6L181.6 195.8M183.6 212.6L184.8 195.3M187.7 212.6L190.1 196.3M197.1 212.6L199.8 196.5M201.9 212.6L204.3 195.6M207.4 212.6L210.4 195.3M212.3 212.6L215.4 195.9M101.0 236.6L103.1 219.9M105.8 236.6L108.9 218.9M111.6 236.6L113.6 219.6M116.2 236.6L118.6 219.8M125.2 236.6L126.9 219.9M129.6 236.6L133.6 220.7M134.2 236.6L137.5 219.1M139.5 236.6L143.1 220.6M148.8 236.6L151.4 219.2M154.0 236.6L157.5 219.1M159.3 236.6L160.6 219.2M163.1 236.6L166.9 219.5M172.6 236.6L176.0 219.0M178.2 236.6L179.9 219.9M182.2 236.6L185.0 219.9M187.5 236.6L190.3 219.7M196.9 236.6L199.1 219.2M202.0 236.6L204.9 219.9M207.4 236.6L209.8 220.6M211.1 236.6L215.0 220.5M101.7 260.6L103.4 243.5M106.6 260.6L108.1 244.8M111.5 260.6L112.8 243.3M116.1 260.6L118.0 243.0M125.5 260.6L127.6 244.4M129.0 260.6L132.5 244.2M133.7 260.6L137.0 244.2M140.4 260.6L143.4 243.1M148.9 260.6L152.3 243.8M154.2 260.6L156.0 243.0M157.9 260.6L160.7 243.9M163.6 260.6L166.6 243.1M172.2 260.6L175.1 244.5M178.8 260.6L181.5 243.0M181.8 260.6L186.5 243.8M188.1 260.6L190.2 243.8M196.9 260.6L199.6 244.0M200.8 260.6L205.1 244.5M206.1 260.6L209.5 244.3M211.4 260.6L213.9 243.2"/>
+          <path stroke-width="2.45" d="M47.9 72.1Q48.8 83.9 48.4 90.0Q48.0 96.2 55.7 96.1Q63.4 96.0 71.8 96.3Q80.2 96.5 87.8 96.1Q95.3 95.6 103.3 96.1Q111.3 96.6 119.8 95.9Q128.3 95.2 136.6 96.0Q144.9 96.8 144.6 105.5Q144.3 114.2 143.8 122.7Q143.4 131.1 143.7 140.2Q144.1 149.2 143.7 158.4Q143.4 167.5 135.3 167.7Q127.2 167.9 119.5 168.3Q111.9 168.6 104.0 168.4Q96.0 168.3 96.0 176.7Q96.0 185.1 96.0 193.3L96.0 201.6L95.6 215.8L95.9 230.0Q96.9 248.1 96.8 256.2Q96.6 264.4 103.6 263.9Q110.7 263.5 118.1 263.4Q125.6 263.2 133.5 263.5Q141.5 263.8 149.1 263.8Q156.6 263.8 164.2 264.2Q171.8 264.6 178.5 264.1Q185.1 263.5 193.4 263.7Q201.7 263.9 209.3 263.9Q216.9 263.8 216.0 256.0Q215.2 248.2 215.9 239.9Q216.5 231.6 216.3 223.8L216.0 216.0M287.3 215.7Q288.8 232.5 288.1 240.0Q287.3 247.5 287.3 255.4Q287.3 263.2 295.9 263.3Q304.5 263.4 312.3 263.7Q320.1 263.9 327.8 264.2Q335.4 264.4 335.4 273.3Q335.3 282.3 335.3 291.1Q335.3 299.9 329.4 299.7Q323.5 299.6 318.2 300.1Q312.8 300.5 312.4 302.7L312.0 304.8M47.6 72.7Q62.5 71.8 70.6 72.0Q78.6 72.3 85.5 72.6Q92.3 72.9 99.9 72.2Q107.5 71.6 115.5 71.6Q123.5 71.7 130.6 71.5Q137.6 71.2 144.9 71.7Q152.3 72.1 159.9 72.2Q167.5 72.2 167.7 80.0Q167.8 87.9 168.3 95.9Q168.8 104.0 168.5 112.3Q168.1 120.7 167.8 128.0Q167.4 135.4 168.1 144.0Q168.7 152.6 168.1 160.0Q167.5 167.4 176.0 168.1Q184.4 168.8 191.9 168.8Q199.5 168.8 208.1 168.5Q216.7 168.2 216.3 173.7Q215.9 179.3 215.9 185.6L216.0 192.0M287.2 192.8Q287.5 174.4 287.5 165.5Q287.6 156.6 287.9 147.1Q288.2 137.6 287.8 129.0Q287.4 120.4 295.0 120.0Q302.6 119.5 310.7 120.1Q318.8 120.6 326.6 120.1Q334.3 119.6 342.2 119.5Q350.2 119.5 357.5 119.7L364.8 120.0M359.1 299.6Q359.9 281.2 359.7 272.5Q359.4 263.8 365.8 263.6Q372.1 263.3 378.1 263.7L384.0 264.0"/>
+          <path stroke-width="2.16" stroke-dasharray="7 8" d="M364.6 120.5Q381.7 120.2 389.7 120.1Q397.7 120.1 405.5 119.8Q413.3 119.4 421.4 120.0Q429.5 120.5 438.0 120.2L446.4 120.0M384.2 264.6Q399.0 264.2 407.1 264.2Q415.2 264.3 422.9 264.4Q430.6 264.6 438.5 264.3L446.4 264.0M311.5 302.5Q312.3 318.9 312.3 326.8Q312.3 334.6 312.3 342.8Q312.4 350.9 319.6 350.8Q326.9 350.6 334.8 350.7Q342.7 350.8 349.9 350.8Q357.2 350.7 365.0 350.6Q372.8 350.5 380.2 350.4Q387.6 350.3 395.1 350.4Q402.6 350.5 409.9 350.5Q417.1 350.6 417.6 342.3Q418.2 334.1 418.0 325.4Q417.9 316.7 417.9 308.4Q417.9 300.1 410.5 300.3Q403.1 300.4 395.7 300.4Q388.3 300.3 381.1 300.2Q373.8 300.1 366.9 300.1L360.0 300.0"/>
+          <path stroke-width="1.73" d="M44.4 73.9L44.4 94.1M37.7 76.1L37.1 91.9M31.0 78.2L31.4 89.8M24.2 80.4L24.6 87.6M17.5 82.6L17.8 85.4"/>
+          <path stroke-width="1.58" fill="#d8c59b" d="M144 163h24v9h-24zM336 259h24v9h-24z"/>
+          <!-- The ladder, its arrow, and north -->
+          <path stroke="#7d2a20" stroke-width="2.16" d="M206.8 195.5Q221.9 195.5 229.8 195.7Q237.6 195.8 245.6 195.5Q253.5 195.1 261.4 195.4Q269.2 195.6 276.9 195.6Q284.7 195.7 292.3 195.5L300.0 195.4M206.3 213.0Q222.4 212.8 230.1 212.9Q237.9 212.9 245.5 212.9Q253.1 212.9 260.7 212.7Q268.4 212.5 276.4 212.3Q284.4 212.2 292.2 212.4L300.0 212.6M216.0 195.4L215.8 212.6M228.0 195.4L228.2 212.6M240.0 195.4L240.2 212.6M252.0 195.4L251.6 212.6M264.0 195.4L264.7 212.6M276.0 195.4L276.3 212.6M288.0 195.4L287.7 212.6"/>
+          <path stroke-width="1.30" d="M243 153q11 10 9 31m-5-7l5 8 6-7"/>
+          <path stroke-width="1.58" d="M434 68V34m-7 9l7-10 7 10"/>
+        </g>
+        <!-- You are here -->
+        <path fill="#7d2a20" d="M312 191l27 11-27 12 7-12z"/>
+        <g fill="#3a2415">
+          <text x="48" y="60" font-size="25">Teaching, 2.5 years</text>
+          <text x="11" y="122" font-size="22">start</text>
+          <text x="96" y="293" font-size="25">Retail, 20 years</text>
+          <text x="347" y="194" font-size="29">Data</text>
+          <text x="347" y="220" font-size="22">now exploring</text>
+          <text x="454" y="173" font-size="30">?</text>
+          <text x="332" y="376" font-size="25">Projects</text>
+          <text x="194" y="122" font-size="22">found a</text>
+          <text x="194" y="145" font-size="22">ladder</text>
+          <text x="426" y="29" font-size="22">N</text>
+        </g>
+      </g></svg></div></div>
+    </section>
+
+    <div class="dungeon"><div class="wrap">
+    <div class="art gate" aria-hidden="true"></div>
+    <section class="room" id="projects">
+      <h2>Projects</h2>
+      <!-- The project I'm working on now -->
+      <article class="project">
+        <div>
+          <h3 class="quest"><span class="marker" aria-hidden="true"></span><span>What got noticed on Steam in 2026?</span></h3>
+          <p>More games came out on Steam this year than ever before, and most of them were barely seen. I'm looking at what the ones that found an audience have in common.</p>
+          <p class="status">Still mapping this one. Full results in January 2027.</p>
+        </div>
+        <div>
+          <h4>Most new Steam games get fewer than 10 reviews</h4>
+          <p class="unit">Out of every 100 games released in 2026, how many got:</p>
+          <!-- --v is the exact percentage, and the number beside it is rounded. The longest bar sets the scale in home.css?23 -->
+          <ul class="bars">
+            <li class="few"><span>No reviews</span><span class="track"><span class="bar" style="--v:21.0"></span>21</span></li>
+            <li class="few"><span>1 to 9 reviews</span><span class="track"><span class="bar" style="--v:38.1"></span>38</span></li>
+            <li><span>10 to 49 reviews</span><span class="track"><span class="bar" style="--v:22.6"></span>23</span></li>
+            <li><span>50 to 499 reviews</span><span class="track"><span class="bar" style="--v:13.6"></span>14</span></li>
+            <li><span>500 or more</span><span class="track"><span class="bar" style="--v:4.7"></span>5</span></li>
+          </ul>
+          <p class="source">59% had fewer than 10 reviews. Games released January to mid-December 2026. Numbers are rounded. Source: <a href="https://steamscore.io/steam-industry-report/2026">SteamScore</a>. Recent releases have had less time to collect reviews.</p>
+        </div>
+      </article>
+      <!-- Finished projects: copy an <li> to add one, and give it its own data-cookie name -->
+      <ul class="done">
+        <li>
+          <a href="/projects/this-website/">How I directed AI to build this website</a> <span class="discovered" data-cookie="read-website" hidden>Undiscovered</span>
+          <p>It started as a plain white page. Here's how it became a dungeon, and what I turned down on the way.</p>
+        </li>
+      </ul>
+    </section>
+    <div class="art hall" aria-hidden="true"></div>
+    <section class="room" id="library">
+      <span class="drip" aria-hidden="true"></span>
+      <div class="art shelf" aria-hidden="true"></div>
+      <h2>Library</h2>
+      <!-- Guides: copy an <li> to add one, and give it its own data-cookie name -->
+      <ul class="done">
+        <li>
+          <a href="/projects/this-website/setup/">How to set up Claude with GitHub</a> <span class="discovered" data-cookie="read-setup" hidden>Undiscovered</span>
+          <p>Put a website online, keep control of what gets published, and test it for everyone.</p>
+        </li>
+      </ul>
+    </section>
+    <div class="art hall" aria-hidden="true"></div>
+    <section class="room last-room" id="about"> <!-- the treasure room -->
+      <span class="drip long" aria-hidden="true"></span>
+      <p id="try-again" class="try-again" tabindex="-1" hidden>That's true, but there's more to me than that. Have another look, then try the quiz again.</p>
+      <div class="art chest" aria-hidden="true"></div>
+      <div class="text">
+        <h2>About me</h2>
+        <p>I spent 20 years managing retail stores, using reports and dashboards to see what was working and decide what to do next.</p>
+        <p>I started out in design and the web. I have a diploma in New Media Production and Design from SAIT, and I taught HTML, CSS and JavaScript there for two and a half years. I've also written technical documentation and assessments, so I'm used to making technical things clear to people who are new to them.</p>
+        <p>Data analysis brings those together: finding the answer, showing it clearly, and explaining it to people who don't live in spreadsheets. I'm working through the Google Data Analytics certificate and building projects in Excel. I use AI tools to work faster, and I check what they give me.</p>
+        <p>I'm based in Calgary, where I volunteered with the Stampede for 10 years. My full work history is on <a href="https://www.linkedin.com/in/lonnietaylor/">LinkedIn</a>.</p>
+        <!-- Shown by the script below, since it can't check answers without one -->
+        <form id="quiz" class="quiz" hidden>
+          <fieldset>
+            <legend>Quick quiz: what did you learn?</legend>
+            <label><input type="radio" name="answer" value="retail" required> I have 20 years of retail experience</label>
+            <label><input type="radio" name="answer" value="teacher"> I taught at SAIT and wrote documentation</label>
+            <label><input type="radio" name="answer" value="data"> I'm pivoting to data analysis</label>
+            <label><input type="radio" name="answer" value="all"> All of the above</label>
+          </fieldset>
+          <button type="submit">Check my answer</button>
+        </form>
+        <div id="correct" class="correct" tabindex="-1" hidden>
+          <div class="art lock" aria-hidden="true"></div>
+          <p>That's correct!</p>
+        </div>
+      </div>
+      <p class="signpost"><span>Final room</span></p>
+    </section>
+    <div class="art hall" aria-hidden="true"></div>
+    <section class="room narrow" id="contact"> <!-- the wizard's chamber -->
+      <div class="art wizard" aria-hidden="true"></div>
+      <h2>Ask me a question</h2>
+      <p>You can ask me about my data projects, work opportunities, or anything else. I can also <a href="/websites/">build your website</a>.</p>
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="51962e74-33c5-4107-a2cc-4194ab0568fa">
+        <input type="hidden" name="subject" value="New question from lonnietaylor.ca">
+        <!-- Spam trap: people never see this box -->
+        <input type="checkbox" name="botcheck" hidden tabindex="-1">
+
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="message">Question</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+
+        <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
+
+        <noscript><p>This form needs JavaScript. You can also reach me on <a href="https://www.linkedin.com/in/lonnietaylor/">LinkedIn</a>.</p></noscript>
+        <button type="submit">Send</button>
+        <p id="form-result" role="status"></p>
+      </form>
+      <div class="art coins" aria-hidden="true"></div>
+    </section>
+    </div></div>
+  </main>
+  <footer><div class="wrap">
+    <p>Lonnie Taylor, Calgary.</p>
+    <p>Designed by me. Built with Claude. Hosted on GitHub.</p>
+  </div></footer>
+  <script src="/assets/menu.js"></script>
+  <script src="/assets/visited.js"></script>
+  <script src="/assets/home.js?16"></script>
+  <!-- Loads the CAPTCHA for the contact form -->
+  <script src="https://web3forms.com/client/script.js" async defer></script>
+</body>
+</html>

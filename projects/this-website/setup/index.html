@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Build a Website with Claude and GitHub | Lonnie Taylor</title>
+  <meta name="description" content="Steps for putting a website online with Claude and GitHub, stopping it from auto-publishing, and testing it for accessibility.">
+  <link rel="canonical" href="https://www.lonnietaylor.ca/projects/this-website/setup/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/art/icon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/art/touch-icon.png">
+  <!-- What shows when someone shares a link to this page -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Lonnie Taylor">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="How to set up Claude with GitHub to build a website">
+  <meta property="og:description" content="Steps for putting a website online with Claude and GitHub, stopping it from auto-publishing, and testing it for accessibility.">
+  <meta property="og:url" content="https://www.lonnietaylor.ca/projects/this-website/setup/">
+  <meta property="og:image" content="https://www.lonnietaylor.ca/art/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A lit castle gate beside the words: I spent 20 years making store decisions. Now I work with data.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Tells search engines who and what this page is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How to set up Claude with GitHub to build a website",
+    "description": "Steps for putting a website online with Claude and GitHub, stopping it from auto-publishing, and testing it for accessibility.",
+    "url": "https://www.lonnietaylor.ca/projects/this-website/setup/",
+    "image": "https://www.lonnietaylor.ca/art/share.png",
+    "datePublished": "2026-12-17",
+    "inLanguage": "en-CA",
+    "author": {
+      "@type": "Person",
+      "@id": "https://www.lonnietaylor.ca/#lonnie",
+      "name": "Lonnie Taylor",
+      "url": "https://www.lonnietaylor.ca/",
+      "sameAs": [
+        "https://www.linkedin.com/in/lonnietaylor/"
+      ]
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Covered+By+Your+Grace&family=Rock+Salt&family=Grenze:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/base.css?3">
+  <link rel="stylesheet" href="/assets/pages.css?4">
+  <link rel="stylesheet" href="/projects/this-website/journal.css?16">
+</head>
+<body data-visited="read-setup">
+  <header class="wrap top">
+    <a class="name" href="/">Lonnie Taylor</a>
+    <nav aria-label="Main">
+      <a href="/#contact">Contact</a>
+      <details class="menu">
+        <summary>Menu</summary>
+        <ul>
+          <li class="on-phones"><a href="/#contact">Contact</a></li>
+          <li><a href="/#projects">Projects</a></li>
+          <li><a href="/#library">Library</a></li>
+          <li><a href="/#about">About me</a></li>
+          <li><a href="/websites/">Websites</a></li>
+          <li><a href="https://www.linkedin.com/in/lonnietaylor/">LinkedIn</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+  <!-- Lowers the contents note on wide screens -->
+  <div class="pulleys" aria-hidden="true"><span></span><span></span></div>
+  <main class="cover"><div class="paper">
+    <div class="lead">
+      <p class="back"><a href="/projects/this-website/">Back to How I directed AI to build this website</a></p>
+      <h1>How to set up Claude with GitHub</h1>
+      <p class="date"><time datetime="2026-12-17">December 17, 2026</time></p>
+      <p>This is how I put this website online. GitHub stores the files and hosts the site for free. Claude writes and edits them.</p>
+      <p>You don't have to write code, but knowing some HTML helps you spot when something's off. You'll need a paid Claude plan for Claude to edit your files.</p>
+      <p>The only other cost is your own web address, and that's optional. GitHub gives you a free one, yourusername.github.io.</p>
+    </div>
+    <span id="contents"></span>
+    <nav class="toc" aria-labelledby="toc-title">
+      <p id="toc-title">On this page</p>
+      <ul>
+        <li><a href="#github">Put a page online</a></li>
+        <li><a href="#claude">Connect Claude</a></li>
+        <li><a href="#publish">Stop it from auto-publishing</a></li>
+        <li><a href="#test">Test it for everyone</a></li>
+        <li><a href="#domain">Use your own address</a></li>
+      </ul>
+    </nav>
+    <section id="github">
+      <p class="rule"></p>
+      <h2 class="door">Put a page online</h2>
+      <ol class="steps">
+        <li><strong>Make a GitHub account.</strong> Your username becomes your free web address, so pick one you'd put on a resume.</li>
+        <li><strong>Hide your email first.</strong> In Settings, open Emails. Turn on "Keep my email addresses private" and "Block command line pushes that expose my email". Otherwise your address can be saved with your changes, where anyone can find it.</li>
+        <li><strong>Create a public repository</strong> called <strong>yourusername.github.io</strong>, and turn on the README option. A repository is the folder your site lives in.</li>
+        <li><strong>Add a file called index.html</strong> with a heading and one sentence. That's enough to start.</li>
+        <li><strong>Check that it's live.</strong> In the repository's Settings, open Pages and make sure it deploys from your main branch. Give it up to 10 minutes, then visit your address.</li>
+      </ol>
+      <p>Everything in a public repository can be seen, including old versions. Never put passwords or private details in it.</p>
+    </section>
+    <section id="claude">
+      <p class="rule"><a href="#contents">Back to contents</a></p>
+      <h2 class="key">Connect Claude</h2>
+      <ol class="steps">
+        <li><strong>Go to <a href="https://claude.ai/code">claude.ai/code</a></strong> and sign in. Follow the prompt to connect GitHub.</li>
+        <li><strong>Keep access small.</strong> If GitHub asks which repositories Claude can use, choose only your website.</li>
+        <li><strong>Pick your website's repository</strong> from the menu by the message box.</li>
+        <li><strong>Start with a question.</strong> Ask Claude to read the site and tell you what's there before it changes anything.</li>
+      </ol>
+      <p>From there, ask for one change at a time and say why you want it. "The yellow looks like a discount store" gets you further than "make it better".</p>
+    </section>
+    <section id="publish">
+      <p class="rule"><a href="#contents">Back to contents</a></p>
+      <h2 class="trap">Stop it from auto-publishing</h2>
+      <p>With this setup, anything that reaches your main branch goes live. Set the rule before you ask for any changes.</p>
+      <div class="say">
+        <p class="who">Tell Claude:</p>
+        <p>Don't publish anything until I say so. Show me a preview first. Keep your changes on a separate branch, and never push to main or merge without my okay.</p>
+      </div>
+      <p>That's an instruction, not a lock. For a lock, go to your repository's Settings, open Rulesets and create a branch ruleset for your main branch. Choose the rule that requires a pull request before merging, and set it to Active. Changes then wait in a pull request until they're merged. Do the merging yourself.</p>
+      <p>I started with "ask me first". Once I trusted how it was going, I let Claude publish the changes I asked for.</p>
+    </section>
+    <section id="test">
+      <p class="rule"><a href="#contents">Back to contents</a></p>
+      <h2 class="lens">Test it for everyone</h2>
+      <p>Start by having Claude check its own work.</p>
+      <div class="say">
+        <p class="who">Ask Claude:</p>
+        <p>Check this page for accessibility: colour contrast, picture descriptions, keyboard use, text at 200% and small screens, including sideways. Tell me what you find before you fix anything.</p>
+      </div>
+      <p>Then check it yourself, because automated tests miss things.</p>
+      <ul>
+        <li><strong>Use a real phone,</strong> upright and sideways.</li>
+        <li><strong>Zoom in to 200%.</strong> Nothing should overlap or get cut off.</li>
+        <li><strong>Put the mouse away.</strong> You should be able to reach every link with the Tab key and see where you are.</li>
+        <li><strong>Turn on reduced motion</strong> in your device settings. Animations should stop.</li>
+        <li><strong>Listen to it.</strong> Phones have a screen reader built in: VoiceOver on iPhone, TalkBack on Android.</li>
+        <li><strong>Try another browser,</strong> and send yourself a message through any contact form.</li>
+      </ul>
+    </section>
+    <section id="domain">
+      <p class="rule"><a href="#contents">Back to contents</a></p>
+      <h2 class="flag">Use your own address</h2>
+      <p>Your free address works just as well. I wanted my own name, so I bought mine from <a href="https://porkbun.com">Porkbun</a>. It was on sale for about US$9 for the first year, and it renews at around US$11 to $12.</p>
+      <ol class="steps">
+        <li><strong>Buy the domain.</strong> Check the renewal price too, because the first year is often on sale.</li>
+        <li><strong>Add it on GitHub first.</strong> In your repository's Settings, open Pages and enter it under "Custom domain".</li>
+        <li><strong>Then point the domain at GitHub.</strong> In Porkbun, open the domain's DNS settings, remove the default records and add the ones from <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site">GitHub's guide</a>.</li>
+        <li><strong>Give it up to a day.</strong> Then go back to Pages and turn on "Enforce HTTPS" so visitors get a secure connection.</li>
+      </ol>
+      <p class="note">Menus move around. These steps were checked on December 17, 2026, against the official guides for <a href="https://docs.github.com/en/pages/quickstart">GitHub Pages</a> and <a href="https://code.claude.com/docs/en/web-quickstart">Claude</a>.</p>
+      <p>Rather have someone do this for you? <a href="/websites/">I can build your website</a>.</p>
+      <p class="again"><a href="/projects/this-website/">Read how I directed AI to build this website</a></p>
+      <p class="rule end"><a href="#contents">Back to contents</a></p>
+    </section>
+  </div></main>
+  <footer class="wrap">
+    <p>Lonnie Taylor, Calgary.</p>
+    <p>Designed by me. Built with Claude. Hosted on GitHub.</p>
+  </footer>
+  <script src="/assets/menu.js"></script>
+  <script src="/assets/visited.js"></script>
+</body>
+</html>

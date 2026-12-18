@@ -1,0 +1,39 @@
+/* The broken-link page */
+body {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  padding: 2rem max(1.25rem, (100vw - 66rem) / 2);
+  background: radial-gradient(ellipse 46rem 30rem at 50% 45%, rgb(223 140 67 / 0.11), transparent) no-repeat
+    var(--page);
+  font-size: 1.4375rem;
+  line-height: 1.5;
+}
+svg {
+  display: block;
+  width: min(100%, 32.5rem);
+  height: auto;
+  overflow: visible;
+}
+h1 {
+  font-family: var(--heading);
+  margin: 2.5rem 0 0;
+  font-size: clamp(4.5rem, 11vw, 7.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+p {
+  margin: 0.9rem 0 0;
+}
+a {
+  font-weight: 700;
+  text-decoration-thickness: auto;
+}
+footer {
+  margin-top: clamp(3rem, 10vh, 6rem);
+  color: var(--bone-dim);
+  font-size: 1.125rem;
+}
+footer p {
+  margin: 0;
+}
