@@ -26,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Grenze:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/base.css?5">
   <link rel="stylesheet" href="/assets/pages.css?4">
-  <link rel="stylesheet" href="/assets/websites.css?24">
+  <link rel="stylesheet" href="/assets/websites.css?25">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,6 +78,23 @@
     <div class="wall plain">
       <div class="notice">
         <section>
+          <h2 id="contents">On this page</h2>
+          <div>
+            <nav aria-labelledby="contents">
+              <ul class="contents">
+                <li><a href="#the-bill">The bill</a></li>
+                <li><a href="#what-i-spent-it-on">What I spent it on</a></li>
+                <li><a href="#what-im-changing">What I'm changing</a></li>
+                <li><a href="#the-next-question">The next question</a></li>
+                <li><a href="#why-it-matters-in-business">Why it matters in business</a></li>
+                <li><a href="#how-i-made-this">How I made this</a></li>
+                <li><a href="#whats-next">What's next</a></li>
+                <li><a href="#sources">Sources</a></li>
+              </ul>
+            </nav>
+          </div>
+        </section>
+        <section id="the-bill">
           <h2>The bill</h2>
           <div>
             <p>With AI, I estimate I used about 37 kilowatt-hours (kWh) of electricity and 183 litres of water.</p>
@@ -94,7 +111,7 @@
             <p>The stripes are my lowest and highest estimates.</p>
           </div>
         </section>
-        <section>
+        <section id="what-i-spent-it-on">
           <h2>What I spent it on</h2>
           <div>
             <p>I published 240 changes. By my estimate, each request to the AI used about three-quarters of a litre of water, and as much electricity as running my laptop for three hours.</p>
@@ -103,7 +120,7 @@
             <p>For comparison, redrafting an email 30 times with Gemini uses about as much electricity as running that laptop for nine minutes, by Google's estimate.</p>
           </div>
         </section>
-        <section>
+        <section id="what-im-changing">
           <h2>What I'm changing</h2>
           <div>
             <p>I'm responsible for the work I do and the energy I use to do it. So I set some rules:</p>
@@ -116,7 +133,7 @@
             <p>Respecting the environment is everybody's responsibility. The learning continues.</p>
           </div>
         </section>
-        <section>
+        <section id="the-next-question">
           <h2>The next question</h2>
           <div>
             <p>I set out to learn what one website cost. Now I have two more questions.</p>
@@ -125,7 +142,7 @@
             <p>I haven't answered either one. It's what I like about data. You get an answer, and it gives you a better question.</p>
           </div>
         </section>
-        <section>
+        <section id="why-it-matters-in-business">
           <h2>Why it matters in business</h2>
           <div>
             <p>A data analyst finds out what's driving a cost, so a business can lower it. If I worked for an electronics store, I'd look closely at aged inventory, the products that have been sitting too long, and use it to decide what to buy next.</p>
@@ -133,10 +150,15 @@
             <p>On this project, I was the buyer who kept ordering without checking the numbers. This time, the cost was environmental.</p>
           </div>
         </section>
-        <section>
+        <section id="how-i-made-this">
           <h2>How I made this</h2>
           <div>
             <ol>
+              <li>
+                <h3>I started with a hunch</h3>
+                <p>I've built websites and taught other people to build them, so I have a good sense of how long they take. This one would have taken me about 120 hours. With AI, it took 20. Work that moves that fast usually has a cost somewhere, so I went looking for it.</p>
+                <p>Intuition told me where to look. The data told me how much.</p>
+              </li>
               <li>
                 <h3>I cleaned the data</h3>
                 <p>I cut my change log down to what I needed: the change number, and its date and time. Leaving out the breaks gave me 19.95 hours of building.</p>
@@ -148,7 +170,7 @@
               <li>
                 <h3>I collected the numbers</h3>
                 <p>AI helped with the research, and I checked the sources. Where I could, I used government agencies, researchers and manufacturers instead of blogs and magazines. The main exception is the AI itself. Those estimates come from a climate scientist and a software developer who each worked out their own use, and from Google.</p>
-                <p>I counted one request for each change I published. Building it by hand is my guess of 120 hours on my laptop. Training the AI isn't included, because everyone who uses it shares that cost.</p>
+                <p>I counted one request for each change I published. For building it by hand, I counted the electricity for 120 hours on my laptop. Training the AI isn't included, because everyone who uses it shares that cost.</p>
                 <figure>
                   <img src="/projects/energy/assumptions-table.png" alt="Excel table of assumptions with their values and units, such as 240 changes published, 20 hours building with AI and 120 hours without it. My own estimates are highlighted in gold." width="900" height="455" loading="lazy">
                   <figcaption>Some of my assumptions. Gold marks my own estimates.</figcaption>
@@ -164,14 +186,14 @@
             <p><a class="ask" href="/projects/energy/lonnie-taylor-website-water-energy-2026.xlsx" download>Download the workbook (Excel, 29 KB)</a></p>
           </div>
         </section>
-        <section>
+        <section id="whats-next">
           <h2>What's next</h2>
           <div>
             <p>This is my first data project in Excel. I'm still working through my courses, and I'm really looking forward to learning Tableau and other visualization software, and working with larger data sets.</p>
             <p>I'm looking for a data analysis or reporting role in Calgary. <a href="/#contact">Get in touch</a>.</p>
           </div>
         </section>
-        <section>
+        <section id="sources">
           <h2>Sources</h2>
           <div>
             <ul>
