@@ -45,10 +45,10 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Caveat:wght@700&family=Grenze:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/base.css?4">
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Fondamento&family=Grenze:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/base.css?5">
   <link rel="stylesheet" href="/assets/pages.css?4">
-  <link rel="stylesheet" href="/projects/this-website/journal.css?17">
+  <link rel="stylesheet" href="/projects/this-website/journal.css?18">
 </head>
 <body data-visited="read-website">
   <header class="wrap top">
@@ -99,10 +99,13 @@
         <figure class="out"><h3>Too far</h3><a href="/projects/this-website/images/no-dungeon.webp"><img loading="lazy" src="/projects/this-website/images/no-dungeon.webp" alt="Illustrated stone castle gate with torches and a cloaked figure" width="1120" height="700"></a><figcaption>Too heavy and too cartoony.</figcaption></figure>
         <figure class="out"><h3>A lighter touch</h3><a href="/projects/this-website/images/07-now.webp"><img loading="lazy" src="/projects/this-website/images/07-now.webp" alt="Dark page with a parchment map and a small line drawing of a gate" width="1120" height="700"></a><figcaption>Simple line drawings, with text that stays easy to read.</figcaption></figure>
         <figure class="out"><h3>All-out pixel art</h3><a href="/projects/this-website/images/09-pixel-art.webp"><img loading="lazy" src="/projects/this-website/images/09-pixel-art.webp" alt="Detailed pixel art castle at night above a forge with a blacksmith" width="1120" height="700"></a><figcaption>I asked for the full treatment. I liked the brickwork, but the rest was too much.</figcaption></figure>
-        <figure class="kept"><h3>What I kept</h3><a href="/projects/this-website/images/10-dungeon.webp"><img loading="lazy" src="/projects/this-website/images/10-dungeon.webp" alt="Dark page with a parchment map above a pixel art brick wall and castle gate" width="1120" height="700"></a><figcaption>The original headline and paper map, the brickwork, and half the detail.</figcaption></figure>
+        <figure class="kept"><h3>What I kept</h3><a href="/projects/this-website/images/10-dungeon.webp"><img loading="lazy" src="/projects/this-website/images/10-dungeon.webp" alt="Dark page with a parchment map above a pixel art brick wall and castle gate" width="1120" height="700"></a><figcaption>The original headline, the brickwork, and half the detail.</figcaption></figure>
         <figure class="kept"><h3>Light and dark</h3><a href="/projects/this-website/images/11-night-sky.webp"><img loading="lazy" src="/projects/this-website/images/11-night-sky.webp" alt="Castle wall under a black sky, with lit torches beside an open gate, and plants growing on the stone" width="1120" height="700"></a><figcaption>The night sky goes black as the gate opens, so the torches stand out.</figcaption></figure>
         <figure class="kept"><h3>Small details</h3><a href="/projects/this-website/images/12-small-details.webp"><img loading="lazy" src="/projects/this-website/images/12-small-details.webp" alt="Open oak door above a bookshelf, with vines down the walls, crystals, mushrooms, a puddle and a beetle" width="1120" height="700"></a><figcaption>Stay a while, and see what moves in.</figcaption></figure>
       </div>
+      <p>There's a line I like that's often credited to Ernest Hemingway:</p>
+      <blockquote><p>"Write the story, take out all the good lines, and see if it still works."</p></blockquote>
+      <p>The map of my career made it through several versions. Then I took it down, and the page still worked. It got to the point sooner, too.</p>
       <p class="again"><a href="/" id="crawl">Enter the dungeon</a></p>
     </section>
     <section id="checks">
@@ -110,7 +113,7 @@
       <h2 class="trap">I asked what would break</h2>
       <p>A website can look good and still not work for everyone. So I gave Claude specific professional standards to test it against, like clear contrast, keyboard use and text at twice the size. It found a menu that ran off small screens, pages that printed badly, and a contact form that didn't fit every phone. Those are fixed, and every page passes automated accessibility checks.</p>
       <p>Then I tried it on my own phone and caught what those checks missed. The drawings finished before I'd scrolled to them. The question box got squished. Turning the phone sideways broke the animations.</p>
-      <p>It had to load fast too, even on a weak phone signal. The whole night sky, stars included, is less than 1 KB. The landing page's own files, dungeon and all, add up to about 65 KB. Fonts and the contact form's spam check add some more. <a href="https://almanac.httparchive.org/en/2025/page-weight">A typical home page on a phone</a> is more than 2,000 KB.</p>
+      <p>It had to load fast too, even on a weak phone signal. The whole night sky, stars included, is less than 1 KB. The landing page's own files, dungeon and all, add up to about 60 KB. Fonts and the contact form's spam check add some more. <a href="https://almanac.httparchive.org/en/2025/page-weight">A typical home page on a phone</a> is more than 2,000 KB.</p>
     </section>
     <section id="data">
       <p class="rule"><a href="#contents">Back to contents</a></p>
@@ -127,7 +130,10 @@
       <!-- Changelog for the website, newest date first. One short line each, only what helps people use the site. Leave out edits to this write-up -->
       <h3><time datetime="2026-12-18">December 18, 2026</time></h3>
       <ul>
-        <li><strong>Made the opening lines shrink away as you scroll.</strong> They come back when you scroll up.</li>
+        <li><strong>Changed this journal's headings</strong> to lettering that looks like a scribe's and is easier to read.</li>
+        <li><strong>Made the headline fade into the night as you scroll.</strong> The space closes behind it, and opens again on the way up.</li>
+        <li><strong>Took down the map</strong> so the opening gets to the point sooner.</li>
+        <li><strong>Kept the menu icon visible in high-contrast mode.</strong></li>
         <li><strong>Made dusk fall as you approach the castle.</strong> The closer you get to the gate, the darker the sky.</li>
         <li><strong>Let light into the rooms.</strong> Each one is dark until its door opens and a warm glow spills through.</li>
         <li><strong>Redrew the gate, bookcase, treasure chest and coins</strong> to match the detail in the newer drawings.</li>

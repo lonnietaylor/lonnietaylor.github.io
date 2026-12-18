@@ -1,4 +1,4 @@
-/* The landing page: headline, map and dungeon */
+/* The landing page: headline and dungeon */
 :root {
   --s: 4; /* screen pixels per drawn pixel: drawings */
   --b: 3; /* and brickwork */
@@ -54,24 +54,44 @@ h3 {
 
 /* ---------- The entrance ---------- */
 .intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
   padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 4vw, 3.5rem);
 }
 .intro h1 {
+  max-width: 13em;
   font-size: clamp(2.9rem, 5.7vw, 4.5rem);
 }
 .prompt {
   white-space: nowrap;
 }
-/* home.js sets --away from 0 to 1 as each line scrolls off */
+/* The opening lines scroll up into a fade. home.js measures the space and says how much of it has gone */
+.veil {
+  margin: -1rem -1rem 0;
+  padding: 1rem 1rem 0;
+}
 @media screen and (prefers-reduced-motion: no-preference) {
-  html:not(.paused) :is(.intro h1, #typed) {
-    transform: scale(calc(1 - var(--away, 0) * 0.45));
-    transform-origin: 0 100%;
-    opacity: calc(1 - var(--away, 0));
+  .closes:not(.paused) .top {
+    position: relative;
+    z-index: 2;
+    transform: translateY(var(--gone, 0));
+  }
+  .fading:not(.paused) .veil {
+    --from: calc(var(--edge) + var(--gone));
+    -webkit-mask: linear-gradient(transparent var(--from), #000 calc(var(--from) + min(var(--gone), 6rem)));
+    mask: linear-gradient(transparent var(--from), #000 calc(var(--from) + min(var(--gone), 6rem)));
+  }
+  /* Newer browsers can hold the header still without a script, which is smoother */
+  @supports (animation-timeline: scroll()) {
+    .closes:not(.paused) .top {
+      transform: none;
+      animation: hold linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 var(--space);
+    }
+    @keyframes hold {
+      to {
+        transform: translateY(var(--space));
+      }
+    }
   }
 }
 .cursor {
@@ -136,101 +156,8 @@ h3 {
 }
 .intro h1 + p {
   margin-top: 1.4rem;
-  max-width: 29rem;
+  max-width: 36rem;
   color: #cbc3ad;
-}
-.sheet {
-  filter: drop-shadow(0 18px 26px rgb(0 0 0 / 0.5));
-  transform: rotate(1.3deg);
-}
-.scroll {
-  padding: 5% 3% 3%;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='500'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .016' numOctaves='4' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .1 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='600' height='500' filter='url(%23p)' opacity='.55'/%3E%3C/svg%3E")
-      center / cover,
-    #d8c59b;
-  box-shadow:
-    inset 0 0 70px rgb(92 56 20 / 0.5),
-    inset 0 0 14px rgb(70 40 12 / 0.45);
-  /* The torn edge of the paper */
-  /* prettier-ignore */
-  clip-path: polygon(
-    0% 0.2%, 2.5% 0.1%, 5% 0.3%, 7.5% 0.1%, 10% 0%, 12.5% 0.3%, 15% 0.7%, 17.5% 0.6%, 20% 0.6%,
-    22.5% 0.2%, 25% 0.4%, 27.5% 0.2%, 30% 0.1%, 32.5% 0.1%, 35% 0.2%, 37.5% 0.7%, 40% 0.6%, 42.5% 0.6%,
-    45% 0.6%, 47.5% 0.1%, 50% 0.2%, 52.5% 0.5%, 55% 0.5%, 57.5% 0.6%, 60% 0.7%, 62.5% 0.1%, 65% 0.5%,
-    67.5% 0.5%, 70% 0.4%, 72.5% 0.1%, 75% 0.4%, 77.5% 0.1%, 80% 0.7%, 82.5% 0.6%, 85% 0.4%, 87.5% 0.2%,
-    90% 0.7%, 92.5% 0.4%, 95% 0.7%, 97.5% 0.6%, 99.7% 0%, 99.8% 3.1%, 99.6% 6.2%, 99.7% 9.4%,
-    99.9% 12.5%, 99.8% 15.6%, 99.5% 18.8%, 100% 21.9%, 100% 25%, 99.6% 28.1%, 99.8% 31.2%, 99.7% 34.4%,
-    99.7% 37.5%, 99.8% 40.6%, 99.4% 43.8%, 99.9% 46.9%, 99.8% 50%, 99.9% 53.1%, 99.6% 56.2%,
-    99.8% 59.4%, 99.8% 62.5%, 99.6% 65.6%, 99.8% 68.8%, 99.7% 71.9%, 99.5% 75%, 99.9% 78.1%, 100% 81.2%,
-    99.9% 84.4%, 99.5% 87.5%, 99.6% 90.6%, 99.9% 93.8%, 99.8% 96.9%, 100% 99.9%, 97.5% 99.7%, 95% 100%,
-    92.5% 99.5%, 90% 99.3%, 87.5% 99.3%, 85% 99.4%, 82.5% 99.3%, 80% 100%, 77.5% 99.8%, 75% 99.3%,
-    72.5% 99.4%, 70% 99.7%, 67.5% 99.3%, 65% 99.5%, 62.5% 99.4%, 60% 99.8%, 57.5% 99.9%, 55% 99.7%,
-    52.5% 99.9%, 50% 99.7%, 47.5% 99.3%, 45% 99.8%, 42.5% 100%, 40% 100%, 37.5% 99.9%, 35% 99.4%,
-    32.5% 99.7%, 30% 99.8%, 27.5% 99.9%, 25% 99.3%, 22.5% 99.7%, 20% 99.8%, 17.5% 100%, 15% 100%,
-    12.5% 99.9%, 10% 99.5%, 7.5% 99.9%, 5% 100%, 2.5% 99.6%, 0.1% 100%, 0.6% 96.9%, 0.1% 93.8%,
-    0.3% 90.6%, 0.5% 87.5%, 0.2% 84.4%, 0.6% 81.2%, 0.3% 78.1%, 0.1% 75%, 0.2% 71.9%, 0% 68.8%,
-    0.3% 65.6%, 0.1% 62.5%, 0.5% 59.4%, 0.5% 56.2%, 0.3% 53.1%, 0% 50%, 0.2% 46.9%, 0.1% 43.8%,
-    0.1% 40.6%, 0.1% 37.5%, 0.5% 34.4%, 0.1% 31.2%, 0% 28.1%, 0.6% 25%, 0.3% 21.9%, 0.6% 18.8%,
-    0.2% 15.6%, 0.5% 12.5%, 0.4% 9.4%, 0.5% 6.2%, 0.4% 3.1%
-  );
-}
-.map {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-/* The map draws itself over five seconds, in the order it was explored */
-.fog {
-  filter: blur(3px);
-}
-/* When each stretch of the map draws itself in, and for how long */
-.fog :nth-child(1) {
-  transition: stroke-dashoffset 1s linear 0.2s;
-}
-.fog :nth-child(2) {
-  transition: stroke-dashoffset 1.15s linear 0.2s;
-}
-.fog :nth-child(3) {
-  transition: stroke-dashoffset 0.35s linear 1.15s;
-}
-.fog :nth-child(4) {
-  transition: stroke-dashoffset 0.85s linear 1.5s;
-}
-.fog :nth-child(5) {
-  transition: stroke-dashoffset 0.85s linear 1.6s;
-}
-.fog :nth-child(6) {
-  transition: stroke-dashoffset 0.55s linear 2.35s;
-}
-.fog :nth-child(7) {
-  transition: stroke-dashoffset 0.65s linear 2.6s;
-}
-.fog :nth-child(8) {
-  transition: stroke-dashoffset 0.85s linear 3.2s;
-}
-.fog :nth-child(9) {
-  transition: stroke-dashoffset 0.55s linear 4.05s;
-}
-.fog :nth-child(10) {
-  transition: stroke-dashoffset 0.35s linear 4.5s;
-}
-.fog path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-.js .map:not(.found) .fog path {
-  stroke-dashoffset: 1;
-}
-.rest {
-  transition: opacity 0.4s linear 4.55s;
-}
-.js .map:not(.found) .rest {
-  opacity: 0;
-}
-.map text {
-  font-family: var(--heading);
-  font-weight: 400;
 }
 
 /* ---------- The page is a floor plan: rooms joined by hallways ---------- */
@@ -1017,7 +944,6 @@ h3 {
   .intro::before,
   .intro::after,
   .marker,
-  .fog *,
   .drip,
   .drip::before,
   .drip::after {
@@ -1025,7 +951,7 @@ h3 {
     animation: none !important;
   }
 }
-.paused :is(.art, .cursor, .marker, .fog *, .drip, .mouse, .life),
+.paused :is(.art, .cursor, .marker, .drip, .mouse, .life),
 .paused .dungeon::before,
 .paused .dungeon .room,
 .paused .dungeon .room::after,
@@ -1354,19 +1280,8 @@ footer {
 }
 
 @media (max-width: 56rem) {
-  .intro,
   .project {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .sheet {
-    max-width: 30rem;
-  }
-}
-
-/* Phones held upright: no map, so the projects are a short scroll away */
-@media (orientation: portrait) and (max-width: 40rem) {
-  .sheet {
-    display: none;
   }
 }
 
@@ -1385,14 +1300,12 @@ footer {
   }
 }
 
-/* Phones held sideways: map beside the headline, smaller drawings */
+/* Phones held sideways: smaller headline and drawings */
 @media (orientation: landscape) and (max-height: 31rem) and (min-width: 34rem) {
   .top {
     padding-block: 0.75rem;
   }
   .intro {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 1.75rem;
     padding-block: 0.5rem 2rem;
   }
   .intro h1 {
@@ -1402,9 +1315,6 @@ footer {
     margin-top: 0.8rem;
     font-size: 1.1875rem;
     line-height: 1.4;
-  }
-  .sheet {
-    max-width: 21rem;
   }
   :root {
     --s: 3;
@@ -1439,7 +1349,6 @@ footer {
   .intro::after,
   .marker,
   .cursor,
-  .sheet,
   #contact,
   .quiz,
   .correct,

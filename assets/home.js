@@ -52,35 +52,46 @@ if (stillDevice) period.classList.add('shown');
 line.classList.add('ready');
 
 /* ---------- Opening lines ---------- */
-// The headline and the line under it shrink away near the top of the screen, which leaves the job line in focus.
-// They come back on the way up. Each one waits until all of it is in the top half, so there's time to read it
+// The name and menu stay put while the headline scrolls up into a fade below them. The space closes as it goes,
+// which brings the job line up to where the headline was. Then the page scrolls as usual.
+// Skipped on screens too short to show all of the opening at once, so nobody has to read through the fade
 if (!stillDevice) {
-  const lines = document.querySelectorAll('.intro h1, #typed');
-  const shrink = () =>
-    lines.forEach((item) => {
-      const bottom = item.getBoundingClientRect().bottom;
-      const from = Math.min(innerHeight * 0.5, bottom + scrollY); // always full size at the top of the page
-      const to = Math.min(innerHeight * 0.16, from * 0.6);
-      item.style.setProperty('--away', Math.max(0, Math.min(1, (from - bottom) / (from - to))).toFixed(3));
-    });
-  addEventListener('scroll', shrink, { passive: true });
-  addEventListener('resize', shrink);
-  shrink();
+  const root = document.documentElement;
+  const headline = document.querySelector('.intro h1');
+  const job = document.querySelector('.status');
+  const veil = document.querySelector('.veil');
+  const top = (item) => item.getBoundingClientRect().top + scrollY;
+  let space = 0;
+  const fade = () => {
+    const gone = Math.max(0, Math.min(space, scrollY));
+    root.style.setProperty('--gone', gone + 'px');
+    root.classList.toggle('fading', gone > 0);
+  };
+  const measure = () => {
+    const edge = top(headline);
+    space = job.getBoundingClientRect().bottom + scrollY <= innerHeight ? top(job) - edge : 0;
+    root.style.setProperty('--space', space + 'px');
+    root.classList.toggle('closes', space > 0);
+    veil.style.setProperty('--edge', edge - top(veil) + 'px');
+    fade();
+  };
+  addEventListener('scroll', fade, { passive: true });
+  addEventListener('resize', measure);
+  new ResizeObserver(measure).observe(document.querySelector('.intro')); // the fonts can load late
+  measure();
 }
 
 /* ---------- Drawings ---------- */
 // Plays each drawing, and the footsteps between rooms, as you reach them
 if ('IntersectionObserver' in window) {
   // Each drawing waits until its middle reaches the middle of the screen. The gate opens sooner, a quarter of the way up,
-  // so the night sky is still on screen as it goes black. The map starts once most of it shows.
+  // so the night sky is still on screen as it goes black.
   // On a phone held sideways there is little room, so each one starts as soon as most of it is on screen
-  const map = document.querySelector('.map');
   const waiting = new Set([
-    map,
     ...document.querySelectorAll('.gate, .shelf, .chest, .wizard, .hall, .marker'),
   ]);
   const play = (drawing) => {
-    const target = drawing.matches('.map, .marker') ? drawing : drawing.closest('.room') || drawing;
+    const target = drawing.matches('.marker') ? drawing : drawing.closest('.room') || drawing;
     target.classList.add('found');
     waiting.delete(drawing);
   };
@@ -102,13 +113,9 @@ if ('IntersectionObserver' in window) {
         if (drawing.matches('.gate, .hall')) play(drawing);
         return;
       }
-      const shown = Math.min(box.bottom, innerHeight) - Math.max(box.top, 0);
-      const ready =
-        drawing === map
-          ? shown >= (short ? 0.45 : 0.7) * Math.min(box.height, innerHeight)
-          : short
-            ? box.top + box.height * 0.6 <= innerHeight
-            : box.top + box.height / 2 <= innerHeight * (drawing.matches('.gate') ? 0.75 : 0.5);
+      const ready = short
+        ? box.top + box.height * 0.6 <= innerHeight
+        : box.top + box.height / 2 <= innerHeight * (drawing.matches('.gate') ? 0.75 : 0.5);
       if (ready) play(drawing);
     });
   };
