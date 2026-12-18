@@ -1112,6 +1112,10 @@ h3 {
   margin-top: 0.9rem;
   font-weight: 700;
 }
+.intro .aside {
+  margin-top: 0.9rem;
+  color: #cbc3ad;
+}
 .project h4 {
   margin: 0 0 0.9rem;
   font-size: 1.3125rem;
