@@ -24,9 +24,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Grenze:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/base.css?7">
+  <link rel="stylesheet" href="/assets/base.css?8">
   <link rel="stylesheet" href="/assets/pages.css?5">
   <link rel="stylesheet" href="/assets/websites.css?27">
+  <link rel="stylesheet" href="/assets/projects.css?1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,11 +55,19 @@
   <header class="wrap top">
     <a class="name" href="/">Lonnie Taylor</a>
     <nav aria-label="Main">
-      <a href="/#contact">Contact</a>
+      <!-- Wide screens show every link. Smaller ones get a menu button -->
+      <ul class="links">
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#library">Library</a></li>
+        <li><a href="/#about">About me</a></li>
+        <li><a href="/websites/">Websites</a></li>
+        <li><a href="https://www.linkedin.com/in/lonnietaylor/" target="_blank" rel="noopener">LinkedIn<span class="new-tab"> (opens in a new tab)</span></a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
       <details class="menu">
         <summary>Menu</summary>
         <ul>
-          <li class="on-phones"><a href="/#contact">Contact</a></li>
+          <li><a href="/#contact">Contact</a></li>
           <li><a href="/#projects">Projects</a></li>
           <li><a href="/#library">Library</a></li>
           <li><a href="/#about">About me</a></li>
@@ -77,23 +86,21 @@
     </div>
     <div class="wall plain">
       <div class="notice">
-        <section>
-          <h2 id="contents">On this page</h2>
-          <div>
-            <nav aria-labelledby="contents">
-              <ul class="contents">
-                <li><a href="#water-and-power-bill">The water and power bill</a></li>
-                <li><a href="#small-requests">240 small requests</a></li>
-                <li><a href="#lessons-learned">Lessons learned</a></li>
-                <li><a href="#questions-it-raised">The questions it raised</a></li>
-                <li><a href="#why-it-matters-in-business">Why it matters in business</a></li>
-                <li><a href="#how-i-worked-it-out">How I worked it out</a></li>
-                <li><a href="#whats-next">What's next</a></li>
-                <li><a href="#sources">Sources</a></li>
-              </ul>
-            </nav>
-          </div>
-        </section>
+        <details class="page-list" id="contents">
+          <summary><h2><span>Open</span><span>Close</span> contents</h2></summary>
+          <nav aria-label="Contents">
+            <ul>
+              <li><a href="#water-and-power-bill">The water and power bill</a></li>
+              <li><a href="#small-requests">240 small requests</a></li>
+              <li><a href="#lessons-learned">Lessons learned</a></li>
+              <li><a href="#questions-it-raised">The questions it raised</a></li>
+              <li><a href="#why-it-matters-in-business">Why it matters in business</a></li>
+              <li><a href="#how-i-worked-it-out">How I worked it out</a></li>
+              <li><a href="#whats-next">What's next</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ul>
+          </nav>
+        </details>
         <section id="water-and-power-bill">
           <h2>The water and power bill</h2>
           <div>
@@ -110,6 +117,7 @@
             </figure>
             <p>The stripes are my lowest and highest estimates.</p>
           </div>
+          <p class="to-contents"><a href="#contents">Back to contents</a></p>
         </section>
         <section id="small-requests">
           <h2>240 small requests</h2>
@@ -119,6 +127,7 @@
             <p>That was 40 minutes, four requests and about three litres of water. I changed him again in the morning.</p>
             <p>For comparison, redrafting an email 30 times with Gemini uses about as much electricity as running that laptop for nine minutes, by Google's estimate.</p>
           </div>
+          <p class="to-contents"><a href="#contents">Back to contents</a></p>
         </section>
         <section id="lessons-learned">
           <h2>Lessons learned</h2>
@@ -133,6 +142,7 @@
             <p>I only had to build this website once, but every visit uses a little energy too. I kept it small: my landing page's own files add up to about 60 KB. That matters even more to me now, and it's how I want to keep building.</p>
             <p>Respecting the environment is everybody's responsibility. The learning continues.</p>
           </div>
+          <p class="to-contents"><a href="#contents">Back to contents</a></p>
         </section>
         <section id="questions-it-raised">
           <h2>The questions it raised</h2>
@@ -142,6 +152,7 @@
             <p>And what would this website have cost if the AI ran here? <a href="https://www.alberta.ca/artificial-intelligence-data-centres-strategy" target="_blank" rel="noopener">Alberta is working to attract AI data centres<span class="new-tab"> (opens in a new tab)</span></a>, and they'd need electricity and water from here.</p>
             <p>I haven't answered either one. It's what I like about data. You get an answer, and it gives you a better question.</p>
           </div>
+          <p class="to-contents"><a href="#contents">Back to contents</a></p>
         </section>
         <section id="why-it-matters-in-business">
           <h2>Why it matters in business</h2>
@@ -150,6 +161,7 @@
             <p>At an energy company, I'd start with the same kind of question: where are the power and water going, and how could we use them more efficiently?</p>
             <p>On this project, I was the buyer who kept ordering without checking the numbers. This time, the cost was environmental.</p>
           </div>
+          <p class="to-contents"><a href="#contents">Back to contents</a></p>
         </section>
         <section id="how-i-worked-it-out">
           <h2>How I worked it out</h2>
@@ -186,6 +198,7 @@
             <p>I found a few people who track their own AI use. I didn't find anyone who had worked out the water and electricity for a whole website and shared the numbers. So here's my workbook, in case it's useful to you.</p>
             <p><a class="ask" href="/projects/energy/lonnie-taylor-website-water-energy-2026.xlsx" download>Download the workbook (Excel, 29 KB)</a></p>
           </div>
+          <p class="to-contents"><a href="#contents">Back to contents</a></p>
         </section>
         <section id="whats-next">
           <h2>What's next</h2>
@@ -194,6 +207,7 @@
             <p>I'm still working through my courses, and I'm really looking forward to learning Tableau and other visualization software, and working with larger data sets.</p>
             <p>I'm looking for a foot in the door: a data analysis or reporting role in Calgary, entry-level included. <a href="/#contact">Get in touch</a>.</p>
           </div>
+          <p class="to-contents"><a href="#contents">Back to contents</a></p>
         </section>
         <section id="sources">
           <h2>Sources</h2>
@@ -213,6 +227,7 @@
               <li><a href="https://www.karcher.com/us/en/commercial/products/hd-40-40-g-gp-p11075250" target="_blank" rel="noopener">Pressure washer water use<span class="new-tab"> (opens in a new tab)</span></a>, from the manufacturer, Kärcher</li>
             </ul>
           </div>
+          <p class="to-contents"><a href="#contents">Back to contents</a></p>
         </section>
       </div>
     </div>
@@ -223,6 +238,7 @@
     <p><a href="/privacy/">Privacy policy</a></p>
   </footer>
   <script src="/assets/menu.js"></script>
+  <script src="/assets/contents.js"></script>
   <script src="/assets/visited.js"></script>
 </body>
 </html>

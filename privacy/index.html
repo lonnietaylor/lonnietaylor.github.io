@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Grenze:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/base.css?7">
+  <link rel="stylesheet" href="/assets/base.css?8">
   <link rel="stylesheet" href="/assets/pages.css?5">
   <link rel="stylesheet" href="/assets/websites.css?27">
 </head>
@@ -32,11 +32,19 @@
   <header class="wrap top">
     <a class="name" href="/">Lonnie Taylor</a>
     <nav aria-label="Main">
-      <a href="/#contact">Contact</a>
+      <!-- Wide screens show every link. Smaller ones get a menu button -->
+      <ul class="links">
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#library">Library</a></li>
+        <li><a href="/#about">About me</a></li>
+        <li><a href="/websites/">Websites</a></li>
+        <li><a href="https://www.linkedin.com/in/lonnietaylor/" target="_blank" rel="noopener">LinkedIn<span class="new-tab"> (opens in a new tab)</span></a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
       <details class="menu">
         <summary>Menu</summary>
         <ul>
-          <li class="on-phones"><a href="/#contact">Contact</a></li>
+          <li><a href="/#contact">Contact</a></li>
           <li><a href="/#projects">Projects</a></li>
           <li><a href="/#library">Library</a></li>
           <li><a href="/#about">About me</a></li>

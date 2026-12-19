@@ -220,9 +220,6 @@ h3 {
   --night: 0.94;
   transition: --night 2s linear 0.1s;
 }
-.menu summary {
-  background: #070a13;
-} /* so no star shows inside the button */
 /* Stars, kept away from the words */
 .intro {
   position: relative;
@@ -971,23 +968,14 @@ h3 {
   opacity: 0;
 }
 
-/* The button looks like the links above it */
-.menu button {
-  width: 100%;
-  margin: 0.4rem 0 0;
-  padding: 0.6rem 1.25rem 0.45rem;
-  border-top: 1px solid #a98f5f;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-}
-.menu button:hover,
-.menu button:focus-visible {
-  background: var(--note);
-  color: var(--rust);
-  outline: 0;
-  box-shadow: inset 5px 0 var(--rust);
+/* The pause button makes this row longer, so it needs a wider screen before it replaces the menu */
+@media (max-width: 71.99rem) {
+  .links:has(.pause) {
+    display: none;
+  }
+  .links:has(.pause) + .menu {
+    display: block;
+  }
 }
 
 /* ---------- Projects ---------- */

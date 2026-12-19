@@ -3,12 +3,14 @@
 /* ---------- Pause button ---------- */
 // Stops everything that moves, and starts it again. Not needed if the device already limits animation
 const stillDevice = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pause = document.getElementById('pause');
-pause.hidden = stillDevice;
-pause.addEventListener('click', () => {
-  const paused = document.documentElement.classList.toggle('paused');
-  pause.textContent = paused ? 'Play animations' : 'Pause animations';
-});
+const pauses = document.querySelectorAll('.pause'); // one in the row of links, one in the menu
+for (const pause of pauses) {
+  pause.hidden = stillDevice;
+  pause.addEventListener('click', () => {
+    const paused = document.documentElement.classList.toggle('paused');
+    for (const button of pauses) button.textContent = paused ? 'Play animations' : 'Pause animations';
+  });
+}
 
 /* ---------- Typing ---------- */
 // The cursor blinks by the headline, then drops down and types the next line. It's all over within five seconds
