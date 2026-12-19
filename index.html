@@ -79,7 +79,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Grenze:wght@400;500;700&family=Grenze+Gotisch:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/base.css?6">
+  <link rel="stylesheet" href="/assets/base.css?7">
   <link rel="stylesheet" href="/assets/home.css?46">
   <!-- Lets the styles hide each drawing until it plays. Runs first so nothing flashes -->
   <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
@@ -97,7 +97,7 @@
           <li><a href="#library">Library</a></li>
           <li><a href="#about">About me</a></li>
           <li><a href="/websites/">Websites</a></li>
-          <li><a href="https://www.linkedin.com/in/lonnietaylor/">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/lonnietaylor/" target="_blank" rel="noopener">LinkedIn<span class="new-tab"> (opens in a new tab)</span></a></li>
           <!-- Shown by home.js, since it needs a script to work -->
           <li><button type="button" id="pause" hidden>Pause animations</button></li>
         </ul>
@@ -128,12 +128,12 @@
         <li>
           <a href="/projects/energy/">It took two bathtubs of water to build this website</a> <span class="discovered" data-cookie="read-energy" hidden>Undiscovered</span>
           <p class="when"><time datetime="2026-12-18">December 18, 2026</time></p>
-          <p>My first Excel data project: what it cost to build a website with AI, and what I spent it on. Includes the workbook.</p>
+          <p>My first Excel data project: how much water and electricity this website took, and how I plan to use less. Includes the workbook.</p>
         </li>
         <li>
-          <a href="/projects/this-website/">How I used AI tools to build this website</a> <span class="discovered" data-cookie="read-website" hidden>Undiscovered</span>
+          <a href="/projects/this-website/">How I designed and tested this website</a> <span class="discovered" data-cookie="read-website" hidden>Undiscovered</span>
           <p class="when"><time datetime="2026-12-17">December 17, 2026</time></p>
-          <p>I started from nothing. Twenty hours and plenty of iteration later, here's what I have.</p>
+          <p>Claude wrote the code. I made the decisions.</p>
         </li>
       </ul>
     </section>
@@ -145,9 +145,9 @@
       <!-- Guides: copy an <li> to add one, and give it its own data-cookie name -->
       <ul class="done">
         <li>
-          <a href="/projects/this-website/setup/">How to set up Claude with GitHub</a> <span class="discovered" data-cookie="read-setup" hidden>Undiscovered</span>
+          <a href="/projects/this-website/setup/">How to put your own website online</a> <span class="discovered" data-cookie="read-setup" hidden>Undiscovered</span>
           <p class="when"><time datetime="2026-12-17">December 17, 2026</time></p>
-          <p>Put a website online, keep control of what gets published, and test it for everyone.</p>
+          <p>A step-by-step guide using GitHub and Claude.</p>
         </li>
       </ul>
     </section>
@@ -161,7 +161,7 @@
         <p>I spent 20 years managing retail stores, using reports and dashboards to see what was working and decide what to do next.</p>
         <p>I started out in design and the web. I have a diploma in New Media Production and Design from SAIT, and I taught HTML, CSS and JavaScript there for two and a half years. I've also written technical documentation and assessments, so I'm used to making technical things clear to people who are new to them.</p>
         <p>Data analysis brings those together: finding the answer, showing it clearly, and explaining it to people who don't live in spreadsheets. I'm working through the Google Data Analytics certificate and building projects in Excel. I use AI tools to work faster, and I check what they give me.</p>
-        <p>I'm based in Calgary, where I volunteered with the Stampede for 10 years. My full work history is on <a href="https://www.linkedin.com/in/lonnietaylor/">LinkedIn</a>.</p>
+        <p>I'm based in Calgary, where I volunteered with the Stampede for 10 years. My full work history is on <a href="https://www.linkedin.com/in/lonnietaylor/" target="_blank" rel="noopener">LinkedIn<span class="new-tab"> (opens in a new tab)</span></a>.</p>
         <!-- Shown by the script below, since it can't check answers without one -->
         <form id="quiz" class="quiz" hidden>
           <fieldset>
@@ -201,7 +201,7 @@
 
         <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
 
-        <noscript><p>This form needs JavaScript. You can also reach me on <a href="https://www.linkedin.com/in/lonnietaylor/">LinkedIn</a>.</p></noscript>
+        <noscript><p>This form needs JavaScript. You can also reach me on <a href="https://www.linkedin.com/in/lonnietaylor/" target="_blank" rel="noopener">LinkedIn<span class="new-tab"> (opens in a new tab)</span></a>.</p></noscript>
         <button type="submit">Send</button>
         <p id="form-result" role="status"></p>
       </form>

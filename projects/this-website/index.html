@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How I Used AI Tools to Build This Website | Lonnie Taylor</title>
+  <title>How I Designed and Tested This Website | Lonnie Taylor</title>
   <meta name="description" content="How I designed and tested this website with help from Claude: what I asked for, what I turned down, and how I made sure it works for everyone.">
   <link rel="canonical" href="https://www.lonnietaylor.ca/projects/this-website/">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Lonnie Taylor">
   <meta property="og:locale" content="en_CA">
-  <meta property="og:title" content="How I used AI tools to build this website">
+  <meta property="og:title" content="How I designed and tested this website">
   <meta property="og:description" content="How I designed and tested this website with help from Claude: what I asked for, what I turned down, and how I made sure it works for everyone.">
   <meta property="og:url" content="https://www.lonnietaylor.ca/projects/this-website/">
   <meta property="og:image" content="https://www.lonnietaylor.ca/art/share.png">
@@ -26,7 +26,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "How I used AI tools to build this website",
+    "headline": "How I designed and tested this website",
     "description": "How I designed and tested this website with help from Claude: what I asked for, what I turned down, and how I made sure it works for everyone.",
     "url": "https://www.lonnietaylor.ca/projects/this-website/",
     "image": "https://www.lonnietaylor.ca/art/share.png",
@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Fondamento&family=Grenze:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/base.css?6">
+  <link rel="stylesheet" href="/assets/base.css?7">
   <link rel="stylesheet" href="/assets/pages.css?5">
   <link rel="stylesheet" href="/projects/this-website/journal.css?23">
 </head>
@@ -64,7 +64,7 @@
           <li><a href="/#library">Library</a></li>
           <li><a href="/#about">About me</a></li>
           <li><a href="/websites/">Websites</a></li>
-          <li><a href="https://www.linkedin.com/in/lonnietaylor/">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/lonnietaylor/" target="_blank" rel="noopener">LinkedIn<span class="new-tab"> (opens in a new tab)</span></a></li>
         </ul>
       </details>
     </nav>
@@ -74,10 +74,10 @@
   <main class="cover"><div class="paper">
     <div class="lead">
       <p class="back"><a href="/#projects">Back to projects</a></p>
-      <h1>How I used AI tools to build this website</h1>
+      <h1>How I designed and tested this website</h1>
       <p class="date">Published <time datetime="2026-12-17">December 17, 2026</time><br>
         Updated <time datetime="2026-12-18">December 18, 2026</time></p>
-      <p class="shortcut"><a href="/projects/this-website/setup/"><strong>Skip to the steps</strong> How to set up Claude with GitHub</a></p>
+      <p class="shortcut"><a href="/projects/this-website/setup/"><strong>Skip to the steps</strong> How to put your own website online</a></p>
       <p>Things have come a long way since I built my first website on GeoCities in 1995. This time, Claude wrote the code and made the pixel art. Deciding what to ask for, what to keep and what to turn down was my job.</p>
       <p>I've put more than 20 hours into it so far. Building with AI also has an environmental cost, so I worked out <a href="/projects/energy/">how much energy and water it took</a>.</p>
     </div>
@@ -115,7 +115,7 @@
       <h2 class="trap">I asked what would break</h2>
       <p>A website can look good and still not work for everyone. So I gave Claude specific professional standards to test it against, like clear contrast, keyboard use and text at twice the size. It found a menu that ran off small screens, pages that printed badly, and a contact form that didn't fit every phone. Those are fixed, and every page passes automated accessibility checks.</p>
       <p>Then I tried it on my own phone and caught what those checks missed. The drawings finished before I'd scrolled to them. The question box got squished. Turning the phone sideways broke the animations.</p>
-      <p>It had to load fast too, even on a weak phone signal. The whole night sky, stars included, is less than 1 KB. The landing page's own files, dungeon and all, add up to about 60 KB. Fonts and the contact form's spam check add some more. <a href="https://almanac.httparchive.org/en/2025/page-weight">A typical home page on a phone</a> is more than 2,000 KB.</p>
+      <p>It had to load fast too, even on a weak phone signal. The whole night sky, stars included, is less than 1 KB. The landing page's own files, dungeon and all, add up to about 60 KB. Fonts and the contact form's spam check add some more. <a href="https://almanac.httparchive.org/en/2025/page-weight" target="_blank" rel="noopener">A typical home page on a phone<span class="new-tab"> (opens in a new tab)</span></a> is more than 2,000 KB.</p>
     </section>
     <section id="data">
       <p class="rule"><a href="#contents">Back to contents</a></p>
@@ -132,6 +132,7 @@
       <!-- Changelog for the website, newest date first. One short line each, only what helps people use the site. Leave out edits to this write-up -->
       <h3><time datetime="2026-12-18">December 18, 2026</time></h3>
       <ul>
+        <li><strong>Made links to other websites open in a new tab.</strong> A small arrow marks them.</li>
         <li><strong>Gave every page the same menu and footer.</strong></li>
         <li><strong>Put the job line first.</strong> The headline fades as you scroll, and the map is gone.</li>
         <li><strong>Redrew the castle in more detail.</strong> The sky darkens as you get closer.</li>

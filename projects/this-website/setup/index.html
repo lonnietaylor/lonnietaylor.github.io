@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How to Build a Website with Claude and GitHub | Lonnie Taylor</title>
+  <title>How to Put Your Own Website Online | Lonnie Taylor</title>
   <meta name="description" content="Steps for putting a website online with Claude and GitHub, stopping it from auto-publishing, and testing it for accessibility.">
   <link rel="canonical" href="https://www.lonnietaylor.ca/projects/this-website/setup/">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Lonnie Taylor">
   <meta property="og:locale" content="en_CA">
-  <meta property="og:title" content="How to set up Claude with GitHub to build a website">
+  <meta property="og:title" content="How to put your own website online">
   <meta property="og:description" content="Steps for putting a website online with Claude and GitHub, stopping it from auto-publishing, and testing it for accessibility.">
   <meta property="og:url" content="https://www.lonnietaylor.ca/projects/this-website/setup/">
   <meta property="og:image" content="https://www.lonnietaylor.ca/art/share.png">
@@ -26,7 +26,7 @@
   {
     "@context": "https://schema.org",
     "@type": "TechArticle",
-    "headline": "How to set up Claude with GitHub to build a website",
+    "headline": "How to put your own website online",
     "description": "Steps for putting a website online with Claude and GitHub, stopping it from auto-publishing, and testing it for accessibility.",
     "url": "https://www.lonnietaylor.ca/projects/this-website/setup/",
     "image": "https://www.lonnietaylor.ca/art/share.png",
@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Fondamento&family=Grenze:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/base.css?6">
+  <link rel="stylesheet" href="/assets/base.css?7">
   <link rel="stylesheet" href="/assets/pages.css?5">
   <link rel="stylesheet" href="/projects/this-website/journal.css?23">
 </head>
@@ -64,7 +64,7 @@
           <li><a href="/#library">Library</a></li>
           <li><a href="/#about">About me</a></li>
           <li><a href="/websites/">Websites</a></li>
-          <li><a href="https://www.linkedin.com/in/lonnietaylor/">LinkedIn</a></li>
+          <li><a href="https://www.linkedin.com/in/lonnietaylor/" target="_blank" rel="noopener">LinkedIn<span class="new-tab"> (opens in a new tab)</span></a></li>
         </ul>
       </details>
     </nav>
@@ -73,8 +73,8 @@
   <div class="pulleys" aria-hidden="true"><span></span><span></span></div>
   <main class="cover"><div class="paper">
     <div class="lead">
-      <p class="back"><a href="/projects/this-website/">Back to How I used AI tools to build this website</a></p>
-      <h1>How to set up Claude with GitHub</h1>
+      <p class="back"><a href="/projects/this-website/">Back to How I designed and tested this website</a></p>
+      <h1>How to put your own website online</h1>
       <p class="date">Published <time datetime="2026-12-17">December 17, 2026</time><br>
         Updated <time datetime="2026-12-18">December 18, 2026</time></p>
       <p>This is how I put this website online. GitHub stores the files and hosts the site for free. Claude writes and edits them.</p>
@@ -111,7 +111,7 @@
       <p class="rule"><a href="#contents">Back to contents</a></p>
       <h2 class="key">Connect Claude</h2>
       <ol class="steps">
-        <li><strong>Go to <a href="https://claude.ai/code">claude.ai/code</a></strong> and sign in. Follow the prompt to connect GitHub.</li>
+        <li><strong>Go to <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code<span class="new-tab"> (opens in a new tab)</span></a></strong> and sign in. Follow the prompt to connect GitHub.</li>
         <li><strong>Keep access small.</strong> If GitHub asks which repositories Claude can use, choose only your website.</li>
         <li><strong>Pick your website's repository</strong> from the menu by the message box.</li>
         <li><strong>Start with a question.</strong> Ask Claude to read the site and tell you what's there before it changes anything.</li>
@@ -169,16 +169,16 @@
     <section id="domain">
       <p class="rule"><a href="#contents">Back to contents</a></p>
       <h2 class="flag">Use your own address</h2>
-      <p>Your free address works just as well. I wanted my own name, so I bought mine from <a href="https://porkbun.com">Porkbun</a>. It was on sale for about US$9 for the first year, and it renews at around US$11 to $12.</p>
+      <p>Your free address works just as well. I wanted my own name, so I bought mine from <a href="https://porkbun.com" target="_blank" rel="noopener">Porkbun<span class="new-tab"> (opens in a new tab)</span></a>. It was on sale for about US$9 for the first year, and it renews at around US$11 to $12.</p>
       <ol class="steps">
         <li><strong>Buy the domain.</strong> Check the renewal price too, because the first year is often on sale.</li>
         <li><strong>Add it on GitHub first.</strong> In your repository's Settings, open Pages and enter it under "Custom domain".</li>
-        <li><strong>Then point the domain at GitHub.</strong> In Porkbun, open the domain's DNS settings, remove the default records and add the ones from <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site">GitHub's guide</a>.</li>
+        <li><strong>Then point the domain at GitHub.</strong> In Porkbun, open the domain's DNS settings, remove the default records and add the ones from <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site" target="_blank" rel="noopener">GitHub's guide<span class="new-tab"> (opens in a new tab)</span></a>.</li>
         <li><strong>Give it up to a day.</strong> Then go back to Pages and turn on "Enforce HTTPS" so visitors get a secure connection.</li>
       </ol>
-      <p class="note">Menus move around. These steps were checked on December 17, 2026, against the official guides for <a href="https://docs.github.com/en/pages/quickstart">GitHub Pages</a> and <a href="https://code.claude.com/docs/en/web-quickstart">Claude</a>.</p>
+      <p class="note">Menus move around. These steps were checked on December 17, 2026, against the official guides for <a href="https://docs.github.com/en/pages/quickstart" target="_blank" rel="noopener">GitHub Pages<span class="new-tab"> (opens in a new tab)</span></a> and <a href="https://code.claude.com/docs/en/web-quickstart" target="_blank" rel="noopener">Claude<span class="new-tab"> (opens in a new tab)</span></a>.</p>
       <p>Rather have someone do this for you? <a href="/websites/">I can build your website</a>.</p>
-      <p class="again"><a href="/projects/this-website/">Read how I used AI tools to build this website</a></p>
+      <p class="again"><a href="/projects/this-website/">Read how I designed and tested this website</a></p>
       <p class="rule end"><a href="#contents">Back to contents</a></p>
     </section>
   </div></main>
