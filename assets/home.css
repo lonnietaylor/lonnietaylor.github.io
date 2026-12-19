@@ -52,6 +52,12 @@ h3 {
   overflow-wrap: break-word;
 }
 
+/* The gates open with a tap. This stops phones flashing a blue box on them when a thumb brushes past */
+.gate,
+.hall {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* ---------- The entrance ---------- */
 .intro {
   padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 4vw, 3.5rem);
