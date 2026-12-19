@@ -161,6 +161,9 @@
   font: 700 clamp(1.75rem, 1.3rem + 2vw, 2.375rem)/1.2 var(--heading);
   text-wrap: balance;
 }
+.whole {
+  white-space: nowrap;
+}
 .notice p + ol {
   margin-top: 1.5rem;
 }
