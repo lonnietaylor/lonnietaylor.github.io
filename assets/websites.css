@@ -133,24 +133,6 @@ main {
   background: #6d2317;
   color: #fff6e0;
 }
-/* With room beside the notice, some bricks have fallen out and this page's own code shows behind the wall */
-@media (min-width: 62rem) {
-  .wall {
-    background:
-      url(/art/laboratory.png) center bottom / 2580px repeat-x,
-      url(/art/code.png?4) center top / 2592px no-repeat,
-      #0d0e17 url(/art/bricks.png) center top / 288px;
-  }
-}
-/* Phones: the same picture, drawn smaller */
-@media (max-width: 48rem) {
-  .wall {
-    padding-bottom: 11rem;
-    background-size:
-      1720px auto,
-      192px auto;
-  }
-}
 /* The energy project and privacy policy: the same notice on a plain, solid wall */
 .wall.plain {
   padding-bottom: clamp(2.5rem, 7vw, 5rem);
